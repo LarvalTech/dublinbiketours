@@ -1,0 +1,10 @@
+unit,region,guide_name,type,county_code,lat,lon,tour_hours,travel_mins,bookings,min_group,hub_station_id,bikes_available,guide_available,slots,notes,rehearse_weather,rehearse_resource
+phoenix_park,city,Guide 3 City Centre,city,EI07,53.3558,-6.3298,2,20,8,4,97,12,1,12;14;16,,,
+phoenix_twilight,city,Guide 3 City Centre,twilight,EI07,53.3558,-6.3298,1.5,20,7,4,97,12,1,16,,,
+city_by_night,city,Guide 3 City Centre,night,EI07,53.3498,-6.2603,2,0,14,4,97,12,1,18;20,,,
+bray,south,Guide 1 Southside,coastal,EI31,53.2009,-6.0983,3,55,9,4,91,12,1,12;14;16,,,
+killiney,south,Guide 1 Southside,coastal,EI07,53.2625,-6.1100,3,40,6,4,91,12,1,12;14;16,,,
+south_bull_wall,south,Guide 1 Southside,coastal,EI07,53.3420,-6.1700,2,25,10,4,91,12,1,12;14;16,,,
+howth,north,Guide 2 Northside,coastal,EI07,53.3877,-6.0657,3,35,11,4,115,12,1,12;14;16,,,
+portmarnock,north,Guide 2 Northside,coastal,EI07,53.4244,-6.1325,3,30,7,4,115,12,1,12;14;16,,,
+dollymount,north,Guide 2 Northside,coastal,EI07,53.3665,-6.1450,2,20,5,4,115,12,1,12;14;16,,,

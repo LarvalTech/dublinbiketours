@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour Watch · Dublin bike tours daily go / no-go</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>🚲 Tour Watch</h1><p class="sub">Daily go / no-go for a Dublin bike tour operator · winter and summer schedules · fictional operator</p></div>
+  <div id="stamp" class="stamp">Reading live data…</div>
+</header>
+<nav>
+  <button data-tab="duty" class="on">Tour Coordinator · today</button>
+  <button data-tab="season">Operations Lead · season &amp; evidence</button>
+  <button data-tab="method">Sources &amp; method</button>
+</nav>
+<main>
+  <div class="disc"><b>AI can make mistakes; a person makes the final decision.</b> The levels and numbers are calculated by code from the <a href="policy.md" target="_blank" rel="noopener">Decision Policy</a>; the AI model only explains them. Not covered: prices and refunds, bookings forecasts, sea state and tides, train timetables, anything outside Dublin and Wicklow.</div>
+  <div id="jserr"></div>
+  <div id="backup"></div>
+
+  <section id="duty">
+    <div id="banner" class="b-load"><div class="bigicon">⏳</div><div><div class="verdict">Reading live data…</div></div></div>
+    <div id="tiles"></div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0">Map</h2>
+        <div class="seg"><button class="on" data-mode="level">Today's level</button><button data-mode="score">Weather score</button><button data-mode="demand">Bike demand (big data)</button></div>
+      </div>
+      <div id="map"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="card"><h2>Guide plan today <span class="mute" style="font-weight:400;font-size:13px">· click a block for detail</span></h2><div id="timeline"></div></div>
+
+    <div class="grid">
+      <div class="card"><h2>Decision for every tour</h2><div class="tw"><table id="plan"></table></div></div>
+      <div class="card" id="detail"></div>
+    </div>
+
+    <div class="card"><h2>Hour by hour: weather score at each tour place <span class="mute" style="font-weight:400;font-size:13px">· ✕ = a safety override fires · outline = the hours of the chosen window</span></h2>
+      <div class="tw"><table id="heat" class="heat"></table></div>
+      <div class="legend"><span>Score colour: red (low) to green (100)</span><span>Grey = no forecast hour</span></div></div>
+
+    <div class="card"><h2>Resources &amp; flags</h2><div id="gaps"></div><div class="tw"><table id="restab"></table></div></div>
+
+    <div class="card" id="askcard">
+      <h2>Ask Tour Watch</h2>
+      <div class="chips">
+        <button class="qchip" id="qDecide">What should we do today?</button>
+        <button class="qchip" id="qWhatif">What if? (uses the rehearsal cells)</button>
+        <span>Why is <select id="whySel"></select> at that level? <button class="qchip" id="qWhy">Explain</button></span>
+      </div>
+      <div class="chips">
+        <button class="qchip" id="qBd1">How does demand change with weather and day of week?</button>
+        <button class="qchip" id="qBd2">Which hub station is rising or falling?</button>
+        <button class="qchip" id="qOos">How many bookings will we get next month?</button>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="chatform"><input id="freeQ" type="text" maxlength="300" placeholder="Ask about today's plan, a tour, or the big data…"><button class="act p" id="btnFree">Ask</button><button class="act" id="btnRefresh" title="Re-read the Sheet, the forecast and the warnings without the AI">↻ Refresh plan</button></div>
+      <div id="status" class="mute small" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card" id="logcard"></div>
+    <div class="card"><h2>Working (computed by code from live data)</h2><div id="working" class="mute">Waiting for data…</div></div>
+  </section>
+
+  <section id="season" hidden></section>
+  <section id="method" hidden></section>
+</main>
+<footer>
+  <p><strong>Fictional data:</strong> the Sheet (tours, bookings, guides, bikes) is made up for this exercise. Weather, warnings and the bike-share history are real and public.</p>
+  <p>Weather forecast by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Weather warnings: Copyright Met &Eacute;ireann. Source met.ie. Published under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Met &Eacute;ireann does not accept any liability whatsoever for any error or omission in the data, their availability, or for any loss or damage arising from their use. Warning text is shown unaltered. Bike-share history: Dublinbikes, Dublin City Council / Smart Dublin (CC BY 4.0). Map © OpenStreetMap contributors.</p>
+  <p>Advisory tool built for a college project. Not an operational system. AI can make mistakes; a person makes the final decision.</p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

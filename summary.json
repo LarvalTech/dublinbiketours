@@ -1,0 +1,2077 @@
+{
+ "built": "2026-12-07",
+ "purpose": "Stored summary read by the tour decision tool. Computed once from the Dublinbikes files; contains no raw rows.",
+ "sources": {
+  "big_data": {
+   "name": "Dublinbikes station status history",
+   "publisher": "Dublin City Council / Smart Dublin",
+   "link": "https://data.smartdublin.ie/dataset/dublinbikes-api",
+   "licence": "CC BY 4.0",
+   "downloaded": "2026-12-07"
+  },
+  "history_weather": {
+   "name": "Open-Meteo Historical Weather API (ERA5)",
+   "link": "https://open-meteo.com",
+   "licence": "CC BY 4.0",
+   "note": "Times are UTC; one grid cell for the city, Dollymount, Howth and Portmarnock."
+  }
+ },
+ "coverage": {
+  "files_used": 53,
+  "raw_rows_total": 19113325,
+  "raw_rows_30min_era": 4595812,
+  "raw_rows_5min_era": 14517513,
+  "first_month": "2021-10",
+  "last_month": "2026-06",
+  "skipped_or_empty_files": [
+   "2023-11",
+   "2024-08"
+  ],
+  "partial_months_days_covered": {
+   "2024-09": 3,
+   "2026-01": 24,
+   "2026-02": 24
+  }
+ },
+ "preparation": [
+  {
+   "step": "0 all station-hours loaded",
+   "station_hours": 4261091,
+   "departures": 5559770
+  },
+  {
+   "step": "0b drop 337 ambiguous/non-existent clock-change rows (30-min era local time)",
+   "station_hours": 4260754,
+   "departures": 5559731
+  },
+  {
+   "step": "1 keep fully open hours with enough valid readings",
+   "station_hours": 4252548,
+   "departures": 5558741
+  },
+  {
+   "step": "2 exclude 23:00-05:59 (rebalancing / night)",
+   "station_hours": 3013917,
+   "departures": 5252287
+  }
+ ],
+ "weather_factors": {
+  "rain_mm_per_h": {
+   "dry (<=0.05)": 1.0,
+   "drizzle (0.05-0.5)": 0.91,
+   "light (0.5-2)": 0.79,
+   "heavy (>2)": 0.74
+  },
+  "mean_wind_kmh": {
+   "<15": 1.0,
+   "15-25": 0.96,
+   "25-35": 0.91,
+   ">35": 0.78
+  },
+  "temperature_c": {
+   "<5": 0.93,
+   "5-10": 0.95,
+   "10-15": 1.0,
+   ">15": 1.05
+  },
+  "after_dark": 0.94
+ },
+ "weather_effects_percent_lo_est_hi": {
+  "rain_band_drizzle": [
+   -9.9,
+   -8.7,
+   -7.4
+  ],
+  "rain_band_light": [
+   -23.6,
+   -21.4,
+   -19.1
+  ],
+  "rain_band_heavy": [
+   -30.4,
+   -26.1,
+   -21.6
+  ],
+  "wind_band_breezy15-25": [
+   -5.1,
+   -4.1,
+   -3.2
+  ],
+  "wind_band_windy25-35": [
+   -10.5,
+   -8.8,
+   -7.0
+  ],
+  "wind_band_strong>35": [
+   -26.8,
+   -22.0,
+   -16.9
+  ],
+  "temp_band_<5": [
+   -9.2,
+   -6.9,
+   -4.5
+  ],
+  "temp_band_5-10": [
+   -7.0,
+   -5.4,
+   -3.9
+  ],
+  "temp_band_>15": [
+   3.9,
+   5.2,
+   6.4
+  ],
+  "dark": [
+   -8.2,
+   -6.3,
+   -4.4
+  ]
+ },
+ "gust_effects_percent": {
+  "gust_band_40-50": [
+   -6.0,
+   -4.7,
+   -3.3
+  ],
+  "gust_band_50-60": [
+   -8.6,
+   -6.8,
+   -4.9
+  ],
+  "gust_band_60-70": [
+   -9.7,
+   -7.0,
+   -4.3
+  ],
+  "gust_band_>70": [
+   -26.9,
+   -22.0,
+   -16.7
+  ]
+ },
+ "policy_numbers": {
+  "go_at_or_above": 85,
+  "go_short_from": 70,
+  "tie_margin_points": 5,
+  "min_group": 4,
+  "bikes_per_hub": 12,
+  "daylight_buffer_minutes": 30,
+  "season_schedule": {
+   "winter": {
+    "clock": "GMT (late Oct to late Mar)",
+    "long_slots": [
+     12
+    ],
+    "short_slots": [
+     14,
+     16
+    ],
+    "short_tour_hours": 1.5,
+    "twilight_slots": [
+     16
+    ],
+    "twilight_tour_hours": 1.5
+   },
+   "summer": {
+    "clock": "IST (late Mar to late Oct)",
+    "long_slots": [
+     14,
+     16
+    ]
+   }
+  },
+  "gust_nogo_kmh": {
+   "coastal": 60,
+   "city": 70
+  },
+  "mean_wind_nogo_kmh": 45,
+  "rain_nogo_mm_per_h": 2,
+  "visibility_nogo_m": 1000
+ },
+ "stations": [
+  {
+   "id": 1,
+   "name": "Clarendon Row",
+   "lat": 53.34093,
+   "lon": -6.2625,
+   "dep_H1_2026": 3.45,
+   "change_vs_H1_2025_%": 1.1
+  },
+  {
+   "id": 2,
+   "name": "Blessington Street",
+   "lat": 53.35677,
+   "lon": -6.26814,
+   "dep_H1_2026": 1.42,
+   "change_vs_H1_2025_%": -5.5
+  },
+  {
+   "id": 3,
+   "name": "Bolton Street",
+   "lat": 53.35118,
+   "lon": -6.26986,
+   "dep_H1_2026": 2.18,
+   "change_vs_H1_2025_%": 3.0
+  },
+  {
+   "id": 4,
+   "name": "Greek Street",
+   "lat": 53.34687,
+   "lon": -6.27298,
+   "dep_H1_2026": 1.54,
+   "change_vs_H1_2025_%": -5.9
+  },
+  {
+   "id": 5,
+   "name": "Charlemont Place",
+   "lat": 53.3307,
+   "lon": -6.26,
+   "dep_H1_2026": 4.72,
+   "change_vs_H1_2025_%": 13.1
+  },
+  {
+   "id": 6,
+   "name": "Christchurch Place",
+   "lat": 53.34337,
+   "lon": -6.27012,
+   "dep_H1_2026": 1.7,
+   "change_vs_H1_2025_%": -3.3
+  },
+  {
+   "id": 7,
+   "name": "High Street",
+   "lat": 53.34342,
+   "lon": -6.27441,
+   "dep_H1_2026": 1.28,
+   "change_vs_H1_2025_%": -5.5
+  },
+  {
+   "id": 8,
+   "name": "Custom House Quay",
+   "lat": 53.34788,
+   "lon": -6.24805,
+   "dep_H1_2026": 2.83,
+   "change_vs_H1_2025_%": -7.6
+  },
+  {
+   "id": 9,
+   "name": "Exchequer Street",
+   "lat": 53.34303,
+   "lon": -6.26358,
+   "dep_H1_2026": 4.65,
+   "change_vs_H1_2025_%": 6.7
+  },
+  {
+   "id": 10,
+   "name": "Dame Street",
+   "lat": 53.34401,
+   "lon": -6.2668,
+   "dep_H1_2026": 2.21,
+   "change_vs_H1_2025_%": 1.3
+  },
+  {
+   "id": 11,
+   "name": "Earlsfort Terrace",
+   "lat": 53.33429,
+   "lon": -6.2585,
+   "dep_H1_2026": 1.59,
+   "change_vs_H1_2025_%": -3.7
+  },
+  {
+   "id": 12,
+   "name": "Eccles Street",
+   "lat": 53.35925,
+   "lon": -6.26978,
+   "dep_H1_2026": 1.01,
+   "change_vs_H1_2025_%": -16.7
+  },
+  {
+   "id": 13,
+   "name": "Fitzwilliam Square West",
+   "lat": 53.33608,
+   "lon": -6.25282,
+   "dep_H1_2026": 1.34,
+   "change_vs_H1_2025_%": 3.8
+  },
+  {
+   "id": 14,
+   "name": "Fownes Street Upper",
+   "lat": 53.3446,
+   "lon": -6.26337,
+   "dep_H1_2026": 3.82,
+   "change_vs_H1_2025_%": 1.8
+  },
+  {
+   "id": 15,
+   "name": "Hardwicke Street",
+   "lat": 53.35547,
+   "lon": -6.26442,
+   "dep_H1_2026": 1.03,
+   "change_vs_H1_2025_%": 5.2
+  },
+  {
+   "id": 16,
+   "name": "Georges Quay",
+   "lat": 53.34751,
+   "lon": -6.25219,
+   "dep_H1_2026": 2.22,
+   "change_vs_H1_2025_%": 4.2
+  },
+  {
+   "id": 17,
+   "name": "Golden Lane",
+   "lat": 53.3408,
+   "lon": -6.26773,
+   "dep_H1_2026": 1.71,
+   "change_vs_H1_2025_%": -4.9
+  },
+  {
+   "id": 18,
+   "name": "Grantham Street",
+   "lat": 53.33413,
+   "lon": -6.26567,
+   "dep_H1_2026": 2.75,
+   "change_vs_H1_2025_%": -9.7
+  },
+  {
+   "id": 19,
+   "name": "Herbert Place",
+   "lat": 53.3347,
+   "lon": -6.24514,
+   "dep_H1_2026": 4.35,
+   "change_vs_H1_2025_%": -7.9
+  },
+  {
+   "id": 20,
+   "name": "James Street East",
+   "lat": 53.33649,
+   "lon": -6.24817,
+   "dep_H1_2026": 2.34,
+   "change_vs_H1_2025_%": -3.4
+  },
+  {
+   "id": 21,
+   "name": "Leinster Street South",
+   "lat": 53.34214,
+   "lon": -6.25418,
+   "dep_H1_2026": 3.55,
+   "change_vs_H1_2025_%": -4.6
+  },
+  {
+   "id": 22,
+   "name": "Townsend Street",
+   "lat": 53.34592,
+   "lon": -6.25461,
+   "dep_H1_2026": 2.74,
+   "change_vs_H1_2025_%": -12.1
+  },
+  {
+   "id": 23,
+   "name": "Custom House",
+   "lat": 53.34828,
+   "lon": -6.25436,
+   "dep_H1_2026": 2.41,
+   "change_vs_H1_2025_%": -9.1
+  },
+  {
+   "id": 24,
+   "name": "Cathal Brugha Street",
+   "lat": 53.35222,
+   "lon": -6.26033,
+   "dep_H1_2026": 2.74,
+   "change_vs_H1_2025_%": -7.6
+  },
+  {
+   "id": 25,
+   "name": "Merrion Square East",
+   "lat": 53.33907,
+   "lon": -6.24701,
+   "dep_H1_2026": 1.88,
+   "change_vs_H1_2025_%": -5.6
+  },
+  {
+   "id": 26,
+   "name": "Merrion Square West",
+   "lat": 53.34007,
+   "lon": -6.25172,
+   "dep_H1_2026": 2.03,
+   "change_vs_H1_2025_%": 4.3
+  },
+  {
+   "id": 27,
+   "name": "Molesworth Street",
+   "lat": 53.34124,
+   "lon": -6.25759,
+   "dep_H1_2026": 2.91,
+   "change_vs_H1_2025_%": -4.4
+  },
+  {
+   "id": 28,
+   "name": "Mountjoy Square West",
+   "lat": 53.3563,
+   "lon": -6.25859,
+   "dep_H1_2026": 2.4,
+   "change_vs_H1_2025_%": -13.4
+  },
+  {
+   "id": 29,
+   "name": "Ormond Quay Upper",
+   "lat": 53.34611,
+   "lon": -6.26835,
+   "dep_H1_2026": 2.64,
+   "change_vs_H1_2025_%": -6.8
+  },
+  {
+   "id": 30,
+   "name": "Parnell Square North",
+   "lat": 53.35374,
+   "lon": -6.2653,
+   "dep_H1_2026": 0.73,
+   "change_vs_H1_2025_%": -15.7
+  },
+  {
+   "id": 31,
+   "name": "Parnell Street",
+   "lat": 53.35093,
+   "lon": -6.26513,
+   "dep_H1_2026": 3.04,
+   "change_vs_H1_2025_%": -6.2
+  },
+  {
+   "id": 32,
+   "name": "Pearse Street",
+   "lat": 53.3443,
+   "lon": -6.25043,
+   "dep_H1_2026": 3.85,
+   "change_vs_H1_2025_%": 1.0
+  },
+  {
+   "id": 33,
+   "name": "Princes Street / O'Connell Street",
+   "lat": 53.34901,
+   "lon": -6.26031,
+   "dep_H1_2026": 4.57,
+   "change_vs_H1_2025_%": -4.6
+  },
+  {
+   "id": 34,
+   "name": "Lennox Street",
+   "lat": 53.33138,
+   "lon": -6.26502,
+   "dep_H1_2026": 3.0,
+   "change_vs_H1_2025_%": -19.5
+  },
+  {
+   "id": 35,
+   "name": "Smithfield",
+   "lat": 53.34769,
+   "lon": -6.27821,
+   "dep_H1_2026": 3.01,
+   "change_vs_H1_2025_%": -3.2
+  },
+  {
+   "id": 36,
+   "name": "St. Stephen'S Green East",
+   "lat": 53.33763,
+   "lon": -6.25622,
+   "dep_H1_2026": 2.3,
+   "change_vs_H1_2025_%": 0.6
+  },
+  {
+   "id": 37,
+   "name": "St. Stephen'S Green South",
+   "lat": 53.33749,
+   "lon": -6.26199,
+   "dep_H1_2026": 0.94,
+   "change_vs_H1_2025_%": -7.7
+  },
+  {
+   "id": 38,
+   "name": "Talbot Street",
+   "lat": 53.351,
+   "lon": -6.25266,
+   "dep_H1_2026": 2.91,
+   "change_vs_H1_2025_%": -6.6
+  },
+  {
+   "id": 39,
+   "name": "Wilton Terrace",
+   "lat": 53.33238,
+   "lon": -6.25272,
+   "dep_H1_2026": 3.1,
+   "change_vs_H1_2025_%": 1.4
+  },
+  {
+   "id": 40,
+   "name": "Jervis Street",
+   "lat": 53.3483,
+   "lon": -6.26665,
+   "dep_H1_2026": 2.74,
+   "change_vs_H1_2025_%": -10.4
+  },
+  {
+   "id": 41,
+   "name": "Harcourt Terrace",
+   "lat": 53.33242,
+   "lon": -6.25787,
+   "dep_H1_2026": 1.26,
+   "change_vs_H1_2025_%": 8.2
+  },
+  {
+   "id": 42,
+   "name": "Smithfield North",
+   "lat": 53.34956,
+   "lon": -6.2782,
+   "dep_H1_2026": 1.92,
+   "change_vs_H1_2025_%": -17.3
+  },
+  {
+   "id": 43,
+   "name": "Portobello Road",
+   "lat": 53.33009,
+   "lon": -6.26804,
+   "dep_H1_2026": 2.12,
+   "change_vs_H1_2025_%": 20.2
+  },
+  {
+   "id": 44,
+   "name": "Upper Sherrard Street",
+   "lat": 53.35859,
+   "lon": -6.2603,
+   "dep_H1_2026": 1.21,
+   "change_vs_H1_2025_%": -7.2
+  },
+  {
+   "id": 45,
+   "name": "Deverell Place",
+   "lat": 53.35146,
+   "lon": -6.25526,
+   "dep_H1_2026": 1.14,
+   "change_vs_H1_2025_%": -13.2
+  },
+  {
+   "id": 47,
+   "name": "Herbert Street",
+   "lat": 53.33574,
+   "lon": -6.24551,
+   "dep_H1_2026": 1.52,
+   "change_vs_H1_2025_%": -3.1
+  },
+  {
+   "id": 48,
+   "name": "Excise Walk",
+   "lat": 53.34778,
+   "lon": -6.24424,
+   "dep_H1_2026": 1.99,
+   "change_vs_H1_2025_%": -1.4
+  },
+  {
+   "id": 49,
+   "name": "Guild Street",
+   "lat": 53.34793,
+   "lon": -6.24093,
+   "dep_H1_2026": 3.16,
+   "change_vs_H1_2025_%": -16.7
+  },
+  {
+   "id": 50,
+   "name": "Georges Lane",
+   "lat": 53.35023,
+   "lon": -6.2797,
+   "dep_H1_2026": 2.36,
+   "change_vs_H1_2025_%": 4.6
+  },
+  {
+   "id": 51,
+   "name": "York Street West",
+   "lat": 53.33933,
+   "lon": -6.2647,
+   "dep_H1_2026": 0.68,
+   "change_vs_H1_2025_%": null
+  },
+  {
+   "id": 52,
+   "name": "York Street East",
+   "lat": 53.33876,
+   "lon": -6.262,
+   "dep_H1_2026": 2.09,
+   "change_vs_H1_2025_%": -3.1
+  },
+  {
+   "id": 53,
+   "name": "Newman House",
+   "lat": 53.33713,
+   "lon": -6.26059,
+   "dep_H1_2026": 1.14,
+   "change_vs_H1_2025_%": 2.1
+  },
+  {
+   "id": 54,
+   "name": "Clonmel Street",
+   "lat": 53.33602,
+   "lon": -6.26298,
+   "dep_H1_2026": 1.06,
+   "change_vs_H1_2025_%": -23.2
+  },
+  {
+   "id": 55,
+   "name": "Hatch Street",
+   "lat": 53.33403,
+   "lon": -6.26071,
+   "dep_H1_2026": 1.94,
+   "change_vs_H1_2025_%": 11.6
+  },
+  {
+   "id": 56,
+   "name": "Mount Street Lower",
+   "lat": 53.33799,
+   "lon": -6.24154,
+   "dep_H1_2026": 2.72,
+   "change_vs_H1_2025_%": -21.0
+  },
+  {
+   "id": 57,
+   "name": "Grattan Street",
+   "lat": 53.33963,
+   "lon": -6.24378,
+   "dep_H1_2026": 0.98,
+   "change_vs_H1_2025_%": -28.3
+  },
+  {
+   "id": 58,
+   "name": "Sir Patrick Dun'S",
+   "lat": 53.33922,
+   "lon": -6.24064,
+   "dep_H1_2026": 2.56,
+   "change_vs_H1_2025_%": -39.8
+  },
+  {
+   "id": 59,
+   "name": "Denmark Street Great",
+   "lat": 53.35561,
+   "lon": -6.2614,
+   "dep_H1_2026": 1.03,
+   "change_vs_H1_2025_%": -2.6
+  },
+  {
+   "id": 60,
+   "name": "North Circular Road",
+   "lat": 53.35962,
+   "lon": -6.26035,
+   "dep_H1_2026": 2.65,
+   "change_vs_H1_2025_%": -3.7
+  },
+  {
+   "id": 61,
+   "name": "Hardwicke Place",
+   "lat": 53.35704,
+   "lon": -6.26323,
+   "dep_H1_2026": 0.65,
+   "change_vs_H1_2025_%": -0.8
+  },
+  {
+   "id": 62,
+   "name": "Lime Street",
+   "lat": 53.34603,
+   "lon": -6.24358,
+   "dep_H1_2026": 3.29,
+   "change_vs_H1_2025_%": 16.3
+  },
+  {
+   "id": 63,
+   "name": "Fenian Street",
+   "lat": 53.34143,
+   "lon": -6.24672,
+   "dep_H1_2026": 1.72,
+   "change_vs_H1_2025_%": -4.1
+  },
+  {
+   "id": 64,
+   "name": "Sandwith Street",
+   "lat": 53.3452,
+   "lon": -6.24716,
+   "dep_H1_2026": 2.2,
+   "change_vs_H1_2025_%": -12.3
+  },
+  {
+   "id": 65,
+   "name": "Convention Centre",
+   "lat": 53.34744,
+   "lon": -6.23852,
+   "dep_H1_2026": 3.69,
+   "change_vs_H1_2025_%": -2.8
+  },
+  {
+   "id": 66,
+   "name": "New Central Bank",
+   "lat": 53.34712,
+   "lon": -6.23475,
+   "dep_H1_2026": 4.23,
+   "change_vs_H1_2025_%": -1.9
+  },
+  {
+   "id": 67,
+   "name": "The Point",
+   "lat": 53.34687,
+   "lon": -6.23085,
+   "dep_H1_2026": 3.69,
+   "change_vs_H1_2025_%": -0.3
+  },
+  {
+   "id": 68,
+   "name": "Hanover Quay",
+   "lat": 53.34412,
+   "lon": -6.23715,
+   "dep_H1_2026": 4.59,
+   "change_vs_H1_2025_%": -2.0
+  },
+  {
+   "id": 69,
+   "name": "Grand Canal Dock",
+   "lat": 53.34264,
+   "lon": -6.23869,
+   "dep_H1_2026": 6.1,
+   "change_vs_H1_2025_%": -5.2
+  },
+  {
+   "id": 70,
+   "name": "Barrow Street",
+   "lat": 53.33831,
+   "lon": -6.23678,
+   "dep_H1_2026": 4.34,
+   "change_vs_H1_2025_%": 5.9
+  },
+  {
+   "id": 71,
+   "name": "Kevin Street",
+   "lat": 53.33776,
+   "lon": -6.2677,
+   "dep_H1_2026": 2.17,
+   "change_vs_H1_2025_%": -5.6
+  },
+  {
+   "id": 72,
+   "name": "John Street West",
+   "lat": 53.34311,
+   "lon": -6.27717,
+   "dep_H1_2026": 1.89,
+   "change_vs_H1_2025_%": 6.1
+  },
+  {
+   "id": 73,
+   "name": "Francis Street",
+   "lat": 53.34208,
+   "lon": -6.27523,
+   "dep_H1_2026": 2.0,
+   "change_vs_H1_2025_%": -9.4
+  },
+  {
+   "id": 74,
+   "name": "Oliver Bond Street",
+   "lat": 53.34389,
+   "lon": -6.28053,
+   "dep_H1_2026": 1.56,
+   "change_vs_H1_2025_%": -1.1
+  },
+  {
+   "id": 75,
+   "name": "James Street",
+   "lat": 53.34346,
+   "lon": -6.28741,
+   "dep_H1_2026": 2.12,
+   "change_vs_H1_2025_%": 6.3
+  },
+  {
+   "id": 76,
+   "name": "Market Street South",
+   "lat": 53.3423,
+   "lon": -6.28766,
+   "dep_H1_2026": 1.88,
+   "change_vs_H1_2025_%": 24.6
+  },
+  {
+   "id": 77,
+   "name": "Wolfe Tone Street",
+   "lat": 53.34887,
+   "lon": -6.26746,
+   "dep_H1_2026": 2.51,
+   "change_vs_H1_2025_%": 2.2
+  },
+  {
+   "id": 78,
+   "name": "Mater Hospital",
+   "lat": 53.35997,
+   "lon": -6.26483,
+   "dep_H1_2026": 1.02,
+   "change_vs_H1_2025_%": -24.5
+  },
+  {
+   "id": 79,
+   "name": "Eccles Street East",
+   "lat": 53.35812,
+   "lon": -6.2656,
+   "dep_H1_2026": 1.05,
+   "change_vs_H1_2025_%": 9.5
+  },
+  {
+   "id": 80,
+   "name": "St James Hospital (Luas)",
+   "lat": 53.34136,
+   "lon": -6.29295,
+   "dep_H1_2026": 1.61,
+   "change_vs_H1_2025_%": 0.9
+  },
+  {
+   "id": 82,
+   "name": "Mount Brown",
+   "lat": 53.34164,
+   "lon": -6.29719,
+   "dep_H1_2026": 0.66,
+   "change_vs_H1_2025_%": 0.9
+  },
+  {
+   "id": 83,
+   "name": "Emmet Road",
+   "lat": 53.34071,
+   "lon": -6.30819,
+   "dep_H1_2026": 1.07,
+   "change_vs_H1_2025_%": -17.6
+  },
+  {
+   "id": 84,
+   "name": "Brookfield Road",
+   "lat": 53.33901,
+   "lon": -6.30022,
+   "dep_H1_2026": 0.93,
+   "change_vs_H1_2025_%": 4.5
+  },
+  {
+   "id": 85,
+   "name": "Rothe Abbey",
+   "lat": 53.33878,
+   "lon": -6.30395,
+   "dep_H1_2026": 0.87,
+   "change_vs_H1_2025_%": -17.2
+  },
+  {
+   "id": 86,
+   "name": "Parkgate Street",
+   "lat": 53.34797,
+   "lon": -6.2918,
+   "dep_H1_2026": 2.14,
+   "change_vs_H1_2025_%": 4.0
+  },
+  {
+   "id": 87,
+   "name": "Collins Barracks Museum",
+   "lat": 53.34748,
+   "lon": -6.28525,
+   "dep_H1_2026": 1.49,
+   "change_vs_H1_2025_%": -10.0
+  },
+  {
+   "id": 88,
+   "name": "Blackhall Place",
+   "lat": 53.3488,
+   "lon": -6.28164,
+   "dep_H1_2026": 1.1,
+   "change_vs_H1_2025_%": -13.2
+  },
+  {
+   "id": 89,
+   "name": "Fitzwilliam Square East",
+   "lat": 53.33521,
+   "lon": -6.2509,
+   "dep_H1_2026": 1.0,
+   "change_vs_H1_2025_%": -7.2
+  },
+  {
+   "id": 90,
+   "name": "Benson Street",
+   "lat": 53.34415,
+   "lon": -6.23345,
+   "dep_H1_2026": 4.07,
+   "change_vs_H1_2025_%": -0.8
+  },
+  {
+   "id": 91,
+   "name": "South Dock Road",
+   "lat": 53.34183,
+   "lon": -6.23129,
+   "dep_H1_2026": 2.92,
+   "change_vs_H1_2025_%": -5.6
+  },
+  {
+   "id": 92,
+   "name": "Heuston Bridge (North)",
+   "lat": 53.3478,
+   "lon": -6.29243,
+   "dep_H1_2026": 2.1,
+   "change_vs_H1_2025_%": 7.8
+  },
+  {
+   "id": 93,
+   "name": "Heuston Station (Central)",
+   "lat": 53.3466,
+   "lon": -6.29692,
+   "dep_H1_2026": 0.54,
+   "change_vs_H1_2025_%": 13.8
+  },
+  {
+   "id": 94,
+   "name": "Heuston Station (Car Park)",
+   "lat": 53.34698,
+   "lon": -6.2978,
+   "dep_H1_2026": 0.65,
+   "change_vs_H1_2025_%": 28.6
+  },
+  {
+   "id": 95,
+   "name": "Royal Hospital",
+   "lat": 53.3439,
+   "lon": -6.29706,
+   "dep_H1_2026": 1.59,
+   "change_vs_H1_2025_%": -13.2
+  },
+  {
+   "id": 96,
+   "name": "Kilmainham Lane",
+   "lat": 53.34181,
+   "lon": -6.30509,
+   "dep_H1_2026": 0.53,
+   "change_vs_H1_2025_%": -15.8
+  },
+  {
+   "id": 97,
+   "name": "Kilmainham Gaol",
+   "lat": 53.34211,
+   "lon": -6.31001,
+   "dep_H1_2026": 1.58,
+   "change_vs_H1_2025_%": -12.3
+  },
+  {
+   "id": 98,
+   "name": "Frederick Street South",
+   "lat": 53.34152,
+   "lon": -6.25685,
+   "dep_H1_2026": 1.81,
+   "change_vs_H1_2025_%": -4.2
+  },
+  {
+   "id": 99,
+   "name": "City Quay",
+   "lat": 53.34664,
+   "lon": -6.24615,
+   "dep_H1_2026": 1.86,
+   "change_vs_H1_2025_%": 5.8
+  },
+  {
+   "id": 100,
+   "name": "Heuston Bridge (South)",
+   "lat": 53.34711,
+   "lon": -6.29204,
+   "dep_H1_2026": 2.83,
+   "change_vs_H1_2025_%": 29.8
+  },
+  {
+   "id": 101,
+   "name": "King Street North",
+   "lat": 53.35029,
+   "lon": -6.27351,
+   "dep_H1_2026": 1.32,
+   "change_vs_H1_2025_%": -3.1
+  },
+  {
+   "id": 102,
+   "name": "Western Way",
+   "lat": 53.35493,
+   "lon": -6.26943,
+   "dep_H1_2026": 1.0,
+   "change_vs_H1_2025_%": -22.5
+  },
+  {
+   "id": 103,
+   "name": "Grangegorman Lower (South)",
+   "lat": 53.35466,
+   "lon": -6.27868,
+   "dep_H1_2026": 1.15,
+   "change_vs_H1_2025_%": 0.2
+  },
+  {
+   "id": 104,
+   "name": "Grangegorman Lower (Central)",
+   "lat": 53.35517,
+   "lon": -6.27842,
+   "dep_H1_2026": 0.35,
+   "change_vs_H1_2025_%": -12.4
+  },
+  {
+   "id": 105,
+   "name": "Grangegorman Lower (North)",
+   "lat": 53.35595,
+   "lon": -6.27838,
+   "dep_H1_2026": 0.58,
+   "change_vs_H1_2025_%": 1.0
+  },
+  {
+   "id": 106,
+   "name": "Rathdown Road",
+   "lat": 53.35893,
+   "lon": -6.28034,
+   "dep_H1_2026": 1.27,
+   "change_vs_H1_2025_%": -1.4
+  },
+  {
+   "id": 107,
+   "name": "Charleville Road",
+   "lat": 53.35916,
+   "lon": -6.28187,
+   "dep_H1_2026": 1.33,
+   "change_vs_H1_2025_%": -11.2
+  },
+  {
+   "id": 108,
+   "name": "Avondale Road",
+   "lat": 53.35941,
+   "lon": -6.27614,
+   "dep_H1_2026": 1.65,
+   "change_vs_H1_2025_%": 3.4
+  },
+  {
+   "id": 109,
+   "name": "Buckingham Street Lower",
+   "lat": 53.35333,
+   "lon": -6.24932,
+   "dep_H1_2026": 1.23,
+   "change_vs_H1_2025_%": -4.3
+  },
+  {
+   "id": 110,
+   "name": "Phibsborough Road",
+   "lat": 53.35631,
+   "lon": -6.27372,
+   "dep_H1_2026": 0.92,
+   "change_vs_H1_2025_%": -11.4
+  },
+  {
+   "id": 111,
+   "name": "Mountjoy Square East",
+   "lat": 53.35672,
+   "lon": -6.25636,
+   "dep_H1_2026": 1.26,
+   "change_vs_H1_2025_%": 4.1
+  },
+  {
+   "id": 112,
+   "name": "North Circular Road (O'Connell'S)",
+   "lat": 53.35784,
+   "lon": -6.25156,
+   "dep_H1_2026": 2.27,
+   "change_vs_H1_2025_%": -5.7
+  },
+  {
+   "id": 113,
+   "name": "Merrion Square South",
+   "lat": 53.33861,
+   "lon": -6.24861,
+   "dep_H1_2026": 0.95,
+   "change_vs_H1_2025_%": -10.2
+  },
+  {
+   "id": 114,
+   "name": "Wilton Terrace (Park)",
+   "lat": 53.33365,
+   "lon": -6.24834,
+   "dep_H1_2026": 3.6,
+   "change_vs_H1_2025_%": 31.5
+  },
+  {
+   "id": 115,
+   "name": "Killarney Street",
+   "lat": 53.35484,
+   "lon": -6.24758,
+   "dep_H1_2026": 2.3,
+   "change_vs_H1_2025_%": -4.1
+  },
+  {
+   "id": 116,
+   "name": "Broadstone",
+   "lat": 53.3547,
+   "lon": -6.27231,
+   "dep_H1_2026": 0.86,
+   "change_vs_H1_2025_%": 13.7
+  },
+  {
+   "id": 117,
+   "name": "Hanover Quay East",
+   "lat": 53.34365,
+   "lon": -6.23175,
+   "dep_H1_2026": 2.0,
+   "change_vs_H1_2025_%": 5.7
+  }
+ ],
+ "season_calendar": [
+  {
+   "label": "8 Jan",
+   "month": 1,
+   "winter_time": true,
+   "sunset_min": 985,
+   "sunrise_min": 517
+  },
+  {
+   "label": "23 Jan",
+   "month": 1,
+   "winter_time": true,
+   "sunset_min": 1010,
+   "sunrise_min": 503
+  },
+  {
+   "label": "8 Feb",
+   "month": 2,
+   "winter_time": true,
+   "sunset_min": 1041,
+   "sunrise_min": 477
+  },
+  {
+   "label": "23 Feb",
+   "month": 2,
+   "winter_time": true,
+   "sunset_min": 1070,
+   "sunrise_min": 446
+  },
+  {
+   "label": "8 Mar",
+   "month": 3,
+   "winter_time": true,
+   "sunset_min": 1095,
+   "sunrise_min": 415
+  },
+  {
+   "label": "23 Mar",
+   "month": 3,
+   "winter_time": true,
+   "sunset_min": 1128,
+   "sunrise_min": 384
+  },
+  {
+   "label": "8 Apr",
+   "month": 4,
+   "winter_time": false,
+   "sunset_min": 1212,
+   "sunrise_min": 401
+  },
+  {
+   "label": "23 Apr",
+   "month": 4,
+   "winter_time": false,
+   "sunset_min": 1240,
+   "sunrise_min": 367
+  },
+  {
+   "label": "8 May",
+   "month": 5,
+   "winter_time": false,
+   "sunset_min": 1266,
+   "sunrise_min": 336
+  },
+  {
+   "label": "23 May",
+   "month": 5,
+   "winter_time": false,
+   "sunset_min": 1290,
+   "sunrise_min": 313
+  },
+  {
+   "label": "8 Jun",
+   "month": 6,
+   "winter_time": false,
+   "sunset_min": 1309,
+   "sunrise_min": 298
+  },
+  {
+   "label": "23 Jun",
+   "month": 6,
+   "winter_time": false,
+   "sunset_min": 1317,
+   "sunrise_min": 296
+  },
+  {
+   "label": "8 Jul",
+   "month": 7,
+   "winter_time": false,
+   "sunset_min": 1311,
+   "sunrise_min": 307
+  },
+  {
+   "label": "23 Jul",
+   "month": 7,
+   "winter_time": false,
+   "sunset_min": 1294,
+   "sunrise_min": 326
+  },
+  {
+   "label": "8 Aug",
+   "month": 8,
+   "winter_time": false,
+   "sunset_min": 1266,
+   "sunrise_min": 352
+  },
+  {
+   "label": "23 Aug",
+   "month": 8,
+   "winter_time": false,
+   "sunset_min": 1234,
+   "sunrise_min": 378
+  },
+  {
+   "label": "8 Sep",
+   "month": 9,
+   "winter_time": false,
+   "sunset_min": 1197,
+   "sunrise_min": 406
+  },
+  {
+   "label": "23 Sep",
+   "month": 9,
+   "winter_time": false,
+   "sunset_min": 1160,
+   "sunrise_min": 432
+  },
+  {
+   "label": "8 Oct",
+   "month": 10,
+   "winter_time": false,
+   "sunset_min": 1124,
+   "sunrise_min": 458
+  },
+  {
+   "label": "23 Oct",
+   "month": 10,
+   "winter_time": false,
+   "sunset_min": 1085,
+   "sunrise_min": 481
+  },
+  {
+   "label": "8 Nov",
+   "month": 11,
+   "winter_time": true,
+   "sunset_min": 999,
+   "sunrise_min": 456
+  },
+  {
+   "label": "23 Nov",
+   "month": 11,
+   "winter_time": true,
+   "sunset_min": 977,
+   "sunrise_min": 484
+  },
+  {
+   "label": "8 Dec",
+   "month": 12,
+   "winter_time": true,
+   "sunset_min": 966,
+   "sunrise_min": 506
+  },
+  {
+   "label": "23 Dec",
+   "month": 12,
+   "winter_time": true,
+   "sunset_min": 968,
+   "sunrise_min": 518
+  }
+ ],
+ "monthly_series": [
+  {
+   "month": "2021-10",
+   "era": "30min",
+   "dps": 1.42
+  },
+  {
+   "month": "2021-11",
+   "era": "30min",
+   "dps": 1.4
+  },
+  {
+   "month": "2021-12",
+   "era": "30min",
+   "dps": 1.04
+  },
+  {
+   "month": "2022-01",
+   "era": "30min",
+   "dps": 1.14
+  },
+  {
+   "month": "2022-02",
+   "era": "30min",
+   "dps": 1.29
+  },
+  {
+   "month": "2022-03",
+   "era": "30min",
+   "dps": 1.41
+  },
+  {
+   "month": "2022-04",
+   "era": "30min",
+   "dps": 1.43
+  },
+  {
+   "month": "2022-05",
+   "era": "30min",
+   "dps": 1.58
+  },
+  {
+   "month": "2022-06",
+   "era": "30min",
+   "dps": 1.54
+  },
+  {
+   "month": "2022-07",
+   "era": "30min",
+   "dps": 1.59
+  },
+  {
+   "month": "2022-08",
+   "era": "30min",
+   "dps": 1.63
+  },
+  {
+   "month": "2022-09",
+   "era": "30min",
+   "dps": 1.59
+  },
+  {
+   "month": "2022-10",
+   "era": "30min",
+   "dps": 1.52
+  },
+  {
+   "month": "2022-11",
+   "era": "30min",
+   "dps": 1.49
+  },
+  {
+   "month": "2022-12",
+   "era": "30min",
+   "dps": 1.13
+  },
+  {
+   "month": "2023-01",
+   "era": "30min",
+   "dps": 1.32
+  },
+  {
+   "month": "2023-02",
+   "era": "30min",
+   "dps": 1.44
+  },
+  {
+   "month": "2023-03",
+   "era": "30min",
+   "dps": 1.39
+  },
+  {
+   "month": "2023-04",
+   "era": "30min",
+   "dps": 1.39
+  },
+  {
+   "month": "2023-05",
+   "era": "30min",
+   "dps": 1.62
+  },
+  {
+   "month": "2023-06",
+   "era": "30min",
+   "dps": 1.56
+  },
+  {
+   "month": "2023-07",
+   "era": "30min",
+   "dps": 1.43
+  },
+  {
+   "month": "2023-08",
+   "era": "30min",
+   "dps": 1.45
+  },
+  {
+   "month": "2023-09",
+   "era": "30min",
+   "dps": 1.49
+  },
+  {
+   "month": "2023-10",
+   "era": "30min",
+   "dps": 1.47
+  },
+  {
+   "month": "2023-12",
+   "era": "30min",
+   "dps": 1.11
+  },
+  {
+   "month": "2024-01",
+   "era": "30min",
+   "dps": 1.27
+  },
+  {
+   "month": "2024-02",
+   "era": "30min",
+   "dps": 1.38
+  },
+  {
+   "month": "2024-05",
+   "era": "5min",
+   "dps": 2.33
+  },
+  {
+   "month": "2024-06",
+   "era": "5min",
+   "dps": 2.2
+  },
+  {
+   "month": "2024-07",
+   "era": "5min",
+   "dps": 2.31
+  },
+  {
+   "month": "2024-09",
+   "era": "5min",
+   "dps": 2.05
+  },
+  {
+   "month": "2024-10",
+   "era": "5min",
+   "dps": 2.35
+  },
+  {
+   "month": "2024-11",
+   "era": "5min",
+   "dps": 2.19
+  },
+  {
+   "month": "2024-12",
+   "era": "5min",
+   "dps": 1.67
+  },
+  {
+   "month": "2025-01",
+   "era": "5min",
+   "dps": 1.78
+  },
+  {
+   "month": "2025-02",
+   "era": "5min",
+   "dps": 1.96
+  },
+  {
+   "month": "2025-03",
+   "era": "5min",
+   "dps": 2.13
+  },
+  {
+   "month": "2025-04",
+   "era": "5min",
+   "dps": 2.19
+  },
+  {
+   "month": "2025-05",
+   "era": "5min",
+   "dps": 2.34
+  },
+  {
+   "month": "2025-06",
+   "era": "5min",
+   "dps": 2.2
+  },
+  {
+   "month": "2025-07",
+   "era": "5min",
+   "dps": 2.42
+  },
+  {
+   "month": "2025-08",
+   "era": "5min",
+   "dps": 2.24
+  },
+  {
+   "month": "2025-09",
+   "era": "5min",
+   "dps": 2.37
+  },
+  {
+   "month": "2025-10",
+   "era": "5min",
+   "dps": 2.3
+  },
+  {
+   "month": "2025-11",
+   "era": "5min",
+   "dps": 2.11
+  },
+  {
+   "month": "2025-12",
+   "era": "5min",
+   "dps": 1.73
+  },
+  {
+   "month": "2026-01",
+   "era": "5min",
+   "dps": 1.71
+  },
+  {
+   "month": "2026-02",
+   "era": "5min",
+   "dps": 1.8
+  },
+  {
+   "month": "2026-03",
+   "era": "5min",
+   "dps": 2.04
+  },
+  {
+   "month": "2026-04",
+   "era": "5min",
+   "dps": 2.24
+  },
+  {
+   "month": "2026-05",
+   "era": "5min",
+   "dps": 2.21
+  },
+  {
+   "month": "2026-06",
+   "era": "5min",
+   "dps": 2.17
+  }
+ ],
+ "hubs": {
+  "city": {
+   "station_id": 97,
+   "station_name": "Kilmainham Gaol",
+   "mean_departures_per_hour_9_20h_H1_2026": 1.58,
+   "hourly_profile_weekday": {
+    "0": 0.17,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.32,
+    "6": 2.18,
+    "7": 4.22,
+    "8": 10.46,
+    "9": 3.57,
+    "10": 1.37,
+    "11": 1.48,
+    "12": 1.68,
+    "13": 1.77,
+    "14": 1.81,
+    "15": 1.56,
+    "16": 1.68,
+    "17": 2.16,
+    "18": 1.58,
+    "19": 1.19,
+    "20": 0.74,
+    "21": 0.43,
+    "22": 0.24,
+    "23": 0.24
+   },
+   "hourly_profile_weekend": {
+    "0": 0.17,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.07,
+    "6": 0.75,
+    "7": 0.57,
+    "8": 1.21,
+    "9": 1.7,
+    "10": 2.2,
+    "11": 2.32,
+    "12": 3.0,
+    "13": 2.58,
+    "14": 2.35,
+    "15": 2.22,
+    "16": 2.05,
+    "17": 1.99,
+    "18": 1.19,
+    "19": 1.06,
+    "20": 0.62,
+    "21": 0.41,
+    "22": 0.31,
+    "23": 0.26
+   },
+   "by_month_2025": {
+    "1": 1.4,
+    "2": 1.58,
+    "3": 2.03,
+    "4": 1.97,
+    "5": 1.96,
+    "6": 1.81,
+    "7": 2.07,
+    "8": 2.02,
+    "9": 1.69,
+    "10": 1.63,
+    "11": 1.57,
+    "12": 1.56
+   },
+   "trend_H1_2026_vs_H1_2025": {
+    "from_year": 2025,
+    "to_year": 2026,
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": 1.8,
+    "to": 1.58,
+    "change_%": -12.3
+   },
+   "trend_Q4_2025_vs_Q4_2024": {
+    "from_year": 2024,
+    "to_year": 2025,
+    "months": [
+     10,
+     11,
+     12
+    ],
+    "from": 1.71,
+    "to": 1.59,
+    "change_%": -7.4
+   }
+  },
+  "south": {
+   "station_id": 91,
+   "station_name": "South Dock Road",
+   "mean_departures_per_hour_9_20h_H1_2026": 2.92,
+   "hourly_profile_weekday": {
+    "0": 0.17,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 2.53,
+    "6": 4.9,
+    "7": 5.14,
+    "8": 8.64,
+    "9": 3.64,
+    "10": 2.11,
+    "11": 1.92,
+    "12": 3.49,
+    "13": 2.3,
+    "14": 2.09,
+    "15": 2.61,
+    "16": 3.22,
+    "17": 4.47,
+    "18": 4.2,
+    "19": 4.29,
+    "20": 2.92,
+    "21": 2.1,
+    "22": 1.53,
+    "23": 0.59
+   },
+   "hourly_profile_weekend": {
+    "0": 0.52,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.49,
+    "6": 0.54,
+    "7": 1.69,
+    "8": 1.77,
+    "9": 2.28,
+    "10": 2.73,
+    "11": 2.95,
+    "12": 3.65,
+    "13": 3.49,
+    "14": 3.91,
+    "15": 3.01,
+    "16": 3.41,
+    "17": 2.94,
+    "18": 2.28,
+    "19": 2.82,
+    "20": 1.83,
+    "21": 1.53,
+    "22": 1.23,
+    "23": 0.61
+   },
+   "by_month_2025": {
+    "1": 2.8,
+    "2": 2.97,
+    "3": 3.1,
+    "4": 3.18,
+    "5": 3.36,
+    "6": 3.16,
+    "7": 3.52,
+    "8": 2.99,
+    "9": 2.96,
+    "10": 2.91,
+    "11": 2.71,
+    "12": 2.33
+   },
+   "trend_H1_2026_vs_H1_2025": {
+    "from_year": 2025,
+    "to_year": 2026,
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": 3.1,
+    "to": 2.92,
+    "change_%": -5.6
+   },
+   "trend_Q4_2025_vs_Q4_2024": {
+    "from_year": 2024,
+    "to_year": 2025,
+    "months": [
+     10,
+     11,
+     12
+    ],
+    "from": 3.2,
+    "to": 2.65,
+    "change_%": -17.2
+   }
+  },
+  "north": {
+   "station_id": 115,
+   "station_name": "Killarney Street",
+   "mean_departures_per_hour_9_20h_H1_2026": 2.3,
+   "hourly_profile_weekday": {
+    "0": 0.16,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 3.35,
+    "4": 0.0,
+    "5": 1.37,
+    "6": 3.53,
+    "7": 5.79,
+    "8": 11.59,
+    "9": 4.33,
+    "10": 2.13,
+    "11": 1.98,
+    "12": 2.37,
+    "13": 2.51,
+    "14": 2.19,
+    "15": 2.09,
+    "16": 2.79,
+    "17": 2.89,
+    "18": 1.81,
+    "19": 1.52,
+    "20": 1.31,
+    "21": 1.16,
+    "22": 0.84,
+    "23": 0.61
+   },
+   "hourly_profile_weekend": {
+    "0": 0.24,
+    "1": 0.0,
+    "2": 0.13,
+    "3": 3.29,
+    "4": 0.0,
+    "5": 0.52,
+    "6": 1.95,
+    "7": 2.0,
+    "8": 2.51,
+    "9": 2.45,
+    "10": 2.85,
+    "11": 3.64,
+    "12": 3.0,
+    "13": 2.75,
+    "14": 3.32,
+    "15": 2.77,
+    "16": 2.68,
+    "17": 2.3,
+    "18": 1.83,
+    "19": 1.79,
+    "20": 1.29,
+    "21": 0.91,
+    "22": 0.93,
+    "23": 0.63
+   },
+   "by_month_2025": {
+    "1": 2.13,
+    "2": 2.22,
+    "3": 2.68,
+    "4": 2.64,
+    "5": 2.47,
+    "6": 2.26,
+    "7": 2.55,
+    "8": 2.55,
+    "9": 2.49,
+    "10": 2.43,
+    "11": 2.13,
+    "12": 1.86
+   },
+   "trend_H1_2026_vs_H1_2025": {
+    "from_year": 2025,
+    "to_year": 2026,
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from": 2.4,
+    "to": 2.3,
+    "change_%": -4.1
+   },
+   "trend_Q4_2025_vs_Q4_2024": {
+    "from_year": 2024,
+    "to_year": 2025,
+    "months": [
+     10,
+     11,
+     12
+    ],
+    "from": 2.47,
+    "to": 2.14,
+    "change_%": -13.3
+   }
+  }
+ },
+ "network": {
+  "trend_H1_2026_vs_H1_2025": {
+   "from_year": 2025,
+   "to_year": 2026,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "from": 2.15,
+   "to": 2.1,
+   "change_%": -2.5
+  },
+  "trend_Q4_2025_vs_Q4_2024": {
+   "from_year": 2024,
+   "to_year": 2025,
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "from": 2.12,
+   "to": 2.09,
+   "change_%": -1.4
+  },
+  "hourly_profile_weekday": {
+   "6": 1.92,
+   "7": 3.17,
+   "8": 5.16,
+   "9": 2.85,
+   "10": 1.86,
+   "11": 1.65,
+   "12": 2.46,
+   "13": 2.32,
+   "14": 1.97,
+   "15": 2.2,
+   "16": 3.37,
+   "17": 4.09,
+   "18": 2.76,
+   "19": 1.98,
+   "20": 1.43,
+   "21": 1.17,
+   "22": 1.09
+  },
+  "hourly_profile_weekend": {
+   "6": 0.56,
+   "7": 0.72,
+   "8": 0.94,
+   "9": 1.31,
+   "10": 1.66,
+   "11": 1.78,
+   "12": 1.84,
+   "13": 1.84,
+   "14": 1.82,
+   "15": 1.78,
+   "16": 1.78,
+   "17": 1.69,
+   "18": 1.52,
+   "19": 1.34,
+   "20": 1.01,
+   "21": 0.83,
+   "22": 0.91
+  },
+  "by_month_all_years": {
+   "1": 1.75,
+   "2": 1.89,
+   "3": 2.09,
+   "4": 2.21,
+   "5": 2.29,
+   "6": 2.19,
+   "7": 2.37,
+   "8": 2.24,
+   "9": 2.34,
+   "10": 2.32,
+   "11": 2.15,
+   "12": 1.7
+  },
+  "by_dow": {
+   "0": 2.2,
+   "1": 2.51,
+   "2": 2.59,
+   "3": 2.52,
+   "4": 2.24,
+   "5": 1.74,
+   "6": 1.49
+  }
+ },
+ "dark_share_by_month_and_hour": {
+  "1": {
+   "14": 0.0,
+   "16": 0.38,
+   "18": 1.0,
+   "20": 1.0
+  },
+  "2": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 1.0,
+   "20": 1.0
+  },
+  "3": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 0.48,
+   "20": 1.0
+  },
+  "4": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 0.0,
+   "20": 0.57
+  },
+  "5": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 0.0,
+   "20": 0.0
+  },
+  "6": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 0.0,
+   "20": 0.0
+  },
+  "7": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 0.0,
+   "20": 0.0
+  },
+  "8": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 0.0,
+   "20": 0.19
+  },
+  "9": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 0.0,
+   "20": 1.0
+  },
+  "10": {
+   "14": 0.0,
+   "16": 0.0,
+   "18": 0.56,
+   "20": 1.0
+  },
+  "11": {
+   "14": 0.0,
+   "16": 0.57,
+   "18": 1.0,
+   "20": 1.0
+  },
+  "12": {
+   "14": 0.0,
+   "16": 1.0,
+   "18": 1.0,
+   "20": 1.0
+  }
+ },
+ "insight_register": [
+  {
+   "id": 1,
+   "question": "How much do rain and wind cut cycling once season, weekday and hour are held constant?",
+   "answer": "Heavy rain -26%, light rain -21%, drizzle -9%; mean wind over 35 km/h -22%, 25-35 km/h -9%, 15-25 km/h -4%.",
+   "check": "Same direction in the 30-minute era; removing van-like moves (5.3% of departures) changes effects by 2 points or less.",
+   "changes": "Weather score factors and the GO / GO-SHORT / NO-GO bands (Policy 2.1-2.2)."
+  },
+  {
+   "id": 2,
+   "question": "Do gusts matter beyond mean wind?",
+   "answer": "Gusts 40-70 km/h cost about 5-7%; over 70 km/h cost 22% (range -27% to -17%).",
+   "check": "Bands estimated with the same controls; 256 network-hours above 70 km/h.",
+   "changes": "Supports 70 km/h as the city gust limit; the 60 km/h coastal limit is a precaution (Policy 3.2)."
+  },
+  {
+   "id": 3,
+   "question": "Which clock is the data on?",
+   "answer": "The 5-minute files are UTC and the 30-minute files are Irish local time; Open-Meteo archive times are UTC. Fixing this raised the model fit from R2 0.71 to 0.76.",
+   "check": "Weekday morning peak at 08:00 in winter and 07:00 in summer in the 5-minute era, flipping in the weeks of 31 Mar and 27 Oct 2025.",
+   "changes": "All hours in the tool are local time; this would have misled any hour-of-day rule."
+  },
+  {
+   "id": 4,
+   "question": "Are the two eras comparable?",
+   "answer": "No. Re-sampling Nov 2025 from 5-minute to complete 30-minute snapshots captured 62.5% of departures (predicted 65%).",
+   "check": "Controlled change test on one month; 03:00 van moves fall to 2.4%.",
+   "changes": "Eras are modelled separately; the tool uses the 5-minute era for demand answers."
+  },
+  {
+   "id": 5,
+   "question": "Is cycling at the three hub stations rising or falling, like for like?",
+   "answer": "Network -2.5% (Jan-Jun 2026 vs 2025); Kilmainham Gaol -12%; Killarney Street -4%; South Dock Road -6%.",
+   "check": "Matching months only; yearly averages are not comparable because 2024 starts in May and 2026 ends in June.",
+   "changes": "City hub evidence is weaker and falling; stated as a limit and a reason to watch bookings."
+  },
+  {
+   "id": 6,
+   "question": "When is each tour slot in the dark?",
+   "answer": "20:00 is dark September to March (100%) and 57% of days in April; 18:00 is dark October to March; 16:00 is dark mainly November to January.",
+   "check": "Sunset times from Open-Meteo (UTC) against hour midpoints, 1,734 days.",
+   "changes": "Daylight rule (Policy 2.3) and the seasonal nature of City-by-Night."
+  },
+  {
+   "id": 7,
+   "question": "Does a raw total hide something?",
+   "answer": "23:00-05:59 holds 29% of station-hours but 5.5% of departures and is dominated by rebalancing vans; the 03:00 spike in Nov 2025 is vans, not riders.",
+   "check": "Preparation step with counts before and after; single-interval drops of 8 or more bikes are 5.3% of 5-minute departures.",
+   "changes": "Night hours excluded from demand; sensitivity test confirms results hold."
+  },
+  {
+   "id": 8,
+   "question": "Is every station usable?",
+   "answer": "Oriel Street Test Terminal (id 507) has capacity 1 and zero departures in 2,530 station-hours.",
+   "check": "Checked all hub candidates for capacity and history.",
+   "changes": "Excluded as a hub; Killarney Street used for the North hub."
+  }
+ ],
+ "limits": [
+  "Effects describe public-bike demand in the city; they are a proxy for tour demand, not bookings.",
+  "No Dublinbikes station on the north coast; the coastal evidence is the weather response only.",
+  "Safety limits (45, 60, 70 km/h, 2 mm/h, 1,000 m visibility) are operator precautions, not derived from the data.",
+  "The after-dark factor comes from riders on lit city streets; Phoenix Park is darker, so the Twilight tour is less well evidenced.",
+  "ERA5 history cannot tell the city, Dollymount, Howth and Portmarnock apart.",
+  "Gaps: 2023-11, 2024-03, 2024-04, 2024-08 missing; 2024-09 and 2026-01 / 02 partial."
+ ]
+}
