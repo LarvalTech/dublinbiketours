@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07",
+ "built": "2026-12-08",
  "purpose": "Stored summary read by the tour decision tool. Computed once from the Dublinbikes files; contains no raw rows.",
  "sources": {
   "big_data": {
@@ -1925,13 +1925,13 @@
    "12": 1.7
   },
   "by_dow": {
-   "0": 2.2,
-   "1": 2.51,
-   "2": 2.59,
-   "3": 2.52,
-   "4": 2.24,
-   "5": 1.74,
-   "6": 1.49
+   "Monday": 2.2,
+   "Tuesday": 2.51,
+   "Wednesday": 2.59,
+   "Thursday": 2.52,
+   "Friday": 2.24,
+   "Saturday": 1.74,
+   "Sunday": 1.49
   }
  },
  "dark_share_by_month_and_hour": {

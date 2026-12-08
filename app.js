@@ -419,7 +419,7 @@ function addMsg(role, html, meta) { const d = document.createElement('div'); d.c
 function compact(out) {
   return out.results.map(r => ({ unit: r.unit.unit, region: r.unit.region, type: r.unit.type, county: r.unit.county, bookings: r.unit.bookings, bikes: r.unit.bikes, min_group: r.unit.min_group, level: r.best.level, score: r.best.window ? r1(r.best.score) : null, slot: r.best.slot, mode: r.best.mode,
     window: r.best.window ? { start: r.best.window.startLocal, end: r.best.window.endLocal, hours: r.best.window.hours.map(h => ({ time: h.local, rain_mm: h.rain, wind_kmh: h.wind, gust_kmh: h.gust, temp_c: h.temp, visibility_m: h.vis, dark: h.dark, hour_score: r1(h.score) })) } : null,
-    other_slots: r.slots.map(s => ({ slot: s.slot, level: s.level, score: r1(s.score) })), reasons: r.best.reasons, status: r.status, notes: r.unit.notes, rehearse_weather: r.unit.rehearse_weather, rehearse_resource: r.unit.rehearse_resource, rehearsal_applied: !!(r.rehearsedWeather || r.unit.rehearsedResource) }));
+    other_slots: r.slots.map(s => ({ slot: s.slot, mode: s.mode, level: s.level, score: r1(s.score), reasons: s.reasons })), reasons: r.best.reasons, status: r.status, notes: r.unit.notes, rehearse_weather: r.unit.rehearse_weather, rehearse_resource: r.unit.rehearse_resource, rehearsal_applied: !!(r.rehearsedWeather || r.unit.rehearsedResource) }));
 }
 async function explain(mode, question, ctx, out, extra, bot) {
   if (C.WORKER_URL.indexOf('PASTE') === 0) { bot.innerHTML = 'The AI explainer is not connected yet (no Worker address set in config.js). The tables and charts on this page are calculated by code and are still valid.'; return; }

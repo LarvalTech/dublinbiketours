@@ -29,6 +29,6 @@ rain: drizzle 0.91, light 0.79, heavy 0.74 · mean wind: 15-25 km/h 0.96, 25-35 
 5.4 City-by-Night: one tour per night per guide. If a regional guide is NO-GO and City-by-Night bookings exceed 12, that guide and their 12 bikes are reassigned, up to 24 bikes.
 
 **6. Not covered, and where it goes**
-Prices, refunds and customer messages (Operations Manager); sea state, tides and train timetables (Safety Lead, checked by hand); bookings forecasts (the bike data shows how cyclists respond to weather, not how many customers book); anything outside Dublin and Wicklow.
+Prices, refunds and customer messages (Operations Manager); sea state, tides and train timetables (Safety Lead, checked by hand); bookings forecasts (Operations Manager: the bike data shows how cyclists respond to weather, not how many customers book); anything outside Dublin and Wicklow.
 
 *Evidence limit: the after-dark factor comes from riders on lit city streets; Phoenix Park is darker than that, so Twilight is less well evidenced. Weather factors come from public-bike demand in the city and are a proxy for tour demand. The 45, 60 and 70 km/h limits, the 2 mm/h rain limit and the 1,000 m visibility limit (the meteorological definition of fog) are operator precautions, not from the data or from Met Eireann.*
