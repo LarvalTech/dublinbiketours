@@ -24,18 +24,19 @@
 
   <section id="duty">
     <div id="banner" class="b-load"><div class="bigicon">⏳</div><div><div class="verdict">Reading live data…</div></div></div>
+    <div class="chip reh" style="display:none;margin:0 0 6px">REHEARSAL VALUES IN USE</div>
     <div id="tiles"></div>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <h2 style="margin:0">Map</h2>
+        <h2 style="margin:0">Map <span class="chip reh" style="display:none">REHEARSAL VALUES IN USE</span></h2>
         <div class="seg"><button class="on" data-mode="level">Today's level</button><button data-mode="score">Weather score</button><button data-mode="demand">Bike demand (big data)</button></div>
       </div>
       <div id="map"></div>
       <div class="legend" id="legend"></div>
     </div>
 
-    <div class="card"><h2>Guide plan today <span class="mute" style="font-weight:400;font-size:13px">· click a block for detail</span></h2><div id="timeline"></div></div>
+    <div class="card"><h2>Guide plan today <span class="chip reh" style="display:none">REHEARSAL VALUES IN USE</span> <span class="mute" style="font-weight:400;font-size:13px">· click a block for detail</span></h2><div id="timeline"></div></div>
 
     <div class="grid">
       <div class="card"><h2>Decision for every tour</h2><div class="tw"><table id="plan"></table></div></div>
