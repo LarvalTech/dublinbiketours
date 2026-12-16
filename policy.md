@@ -10,7 +10,7 @@ Fictional operator and fictional Sheet values. A person makes the final decision
 2.1 Score per tour hour = 100 × rain × wind × temperature × dark factors, capped at 100 (from Dublinbikes demand joined to past weather). Rain: drizzle 0.91, light 0.79, heavy 0.74. Mean wind: 15-25 km/h 0.96, 25-35 0.91, over 35 0.78. Temperature: under 5 C 0.93, 5-10 C 0.95, over 15 C 1.05. After dark 0.94.
 2.2 A tour's score is the average of its hours. **GO: 85 or more. GO-SHORT: 70 to 84** (best 2-hour window). **NO-GO: below 70.**
 2.3 Day tours must finish 30 minutes before sunset. Twilight and City-by-Night run in low light by design: the after-dark factor applies; bike lights and hi-vis are required.
-2.4 In plain numbers (mild, daylight). **GO:** dry with wind under 35 km/h; drizzle with wind under 25. **GO-SHORT:** dry with wind 35-44; drizzle with wind 25-44; light rain (0.5-2 mm/h) with wind under 35. **Cancel:** rain over 2 mm/h; wind 45 or more; light rain with wind 35 or more. Cold or dark can lower a level. **Reroute:** the region's guide runs the best-scoring other destination (5.2).
+2.4 In plain numbers (mild, daylight). **GO:** dry with wind under 35 km/h; drizzle with wind under 25. **GO-SHORT:** dry with wind 35-44; drizzle with wind 25-44; light rain (0.5-2 mm/h) with wind under 35. **Cancel:** rain over 2 mm/h; wind 45 or more; light rain with wind 35 or more. Cold or dark can lower a level. **Reroute:** if a scheduled tour is shortened or cancelled, the region's guide runs the best-scoring other destination (5.2).
 
 **3. How the live sources change the advice**
 3.1 At every question the tool reads the Open-Meteo hourly forecast and the Met Eireann warnings feed.
@@ -23,7 +23,7 @@ Fictional operator and fictional Sheet values. A person makes the final decision
 
 **5. Limited resource (fictional values)**
 5.1 **3 guides** (South, North, City) and **3 hubs of 12 bikes = 36 bikes**; minimum group **4**; at most **5 tours a day in winter** (South 1, North 1, City 3) and 4 in summer. A regional guide runs one afternoon tour.
-5.2 Each regional guide runs the highest-scoring GO or GO-SHORT destination in the region. Scores within **5 points**: most bookings (up to 12) wins, then the shorter journey.
+5.2 A region's **scheduled tour** (its most-booked tour, at 12:00 in winter, 14:00 in summer; Twilight 16:00; City-by-Night 18:00) **runs as planned when it is GO.** Otherwise the guide runs the highest-scoring GO or GO-SHORT destination; scores within **5 points**: most bookings (up to 12) wins, then the shorter journey.
 5.3 A tour needs at least the minimum group. Bookings above the hub's bikes are waitlisted.
 5.4 If a regional guide has no tour and City-by-Night bookings exceed 12, that guide and bikes are reassigned (up to 24 bikes).
 5.5 When fewer tours can run than are booked, 5.2 and 5.3 decide; customers of tours that do not run go to the Operations Manager (next tour or refund).
