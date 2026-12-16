@@ -81,15 +81,16 @@ check('T2 south tie-break: more bookings wins within 5 points', t2.guides['south
 check('T2 howth NO-GO on gusts', res(t2, 'howth').best.level, 'NO-GO');
 check('T2 north runs portmarnock', t2.guides['north:afternoon'], 'portmarnock');
 
-// ---------- T3. Margin edge: outside 5 points the higher score wins ----------
-// bray 96 vs sbw with temp 4 and wind 20: 0.93*0.96 = 89.28 -> gap 6.72 > 5 -> bray wins although sbw has more bookings.
+// ---------- T3. A scheduled tour that is already GO keeps its place, even when another destination scores higher ----------
+// bray 96 vs sbw with temp 4 and wind 20: 0.93*0.96 = 89.28, which is GO (>= 85). sbw is the region's scheduled tour (most booked, 10) and GO, so it runs
+// although bray scores 6.72 points higher (rule 5.2: no retiming or rerouting of a tour that is fine). Before this rule, bray won.
 var f3 = allUnits(june());
 f3.bray = june(function () { return { temp: 12, rain: 0, wind: 20, gust: 30 }; });
 f3.south_bull_wall = june(function () { return { temp: 4, rain: 0, wind: 20, gust: 30 }; });
 f3.killiney = june(function () { return { temp: 12, rain: 0, wind: 36, gust: 45 }; });
 var t3 = go('2026-06-22', f3);
 near('T3 sbw score 89.28', res(t3, 'south_bull_wall').best.score, 89.28);
-check('T3 south runs bray (score gap beats bookings)', t3.guides['south:afternoon'], 'bray');
+check('T3 south keeps the scheduled GO tour (sbw) although bray scores higher', t3.guides['south:afternoon'], 'south_bull_wall');
 
 // ---------- T4. Warnings ----------
 // Yellow wind warning for Dublin EI07 from 15:00 to 20:00 local (14:00 to 19:00 UTC). It overlaps 14:00-16:00 and 16:00-18:00 tours
@@ -230,6 +231,26 @@ near('T9 full 3-hour score 82.56', h9.full.score, 82.56);
 check('T9 slot 14 is GO-SHORT', h9.level, 'GO-SHORT');
 near('T9 best 2-hour window score 85.92', h9.window.score, 85.92);
 check('T9 window starts at 15:00', h9.window.startLocal, '15:00');
+
+// ---------- T16. Scheduled tour is only GO-SHORT -> the guide reroutes ----------
+// June. south_bull_wall light rain 1 mm/h (x0.79), wind 12, temp 12 -> 79 at every slot: GO-SHORT, so it does not keep its place.
+// Candidates: bray 100 GO (9 bookings), killiney 100 GO (6), sbw 79 GO-SHORT. Within 5 of the top: bray and killiney; more bookings -> bray.
+var f16 = allUnits(june());
+f16.south_bull_wall = june(function () { return { temp: 12, rain: 1, wind: 12, gust: 25 }; });
+var t16 = go('2026-06-22', f16);
+near('T16 sbw 79', res(t16, 'south_bull_wall').best.score, 79);
+check('T16 sbw is GO-SHORT, bray takes the south tour', [res(t16, 'south_bull_wall').best.level, t16.guides['south:afternoon']], ['GO-SHORT', 'bray']);
+
+// ---------- T17. A GO tour keeps its scheduled slot even if a later slot scores higher ----------
+// 7 Dec (winter). howth wind 20 (x0.96) at 12:00 and 13:00, calm after. Noon long tour = hours 12, 13, 14: (96 + 96 + 100) / 3 = 97.33 GO.
+// 14:00 short tour = hours 14, 15 = 100 GO. Both GO; the scheduled noon tour stays (before the rule the engine moved it to 14:00).
+var f17 = allUnits(dec());
+f17.howth = dec(function (h) { return { temp: 12, rain: 0, wind: (h === 12 || h === 13) ? 20 : 5, gust: 30 }; });
+var t17 = go('2026-12-07', f17), h17 = res(t17, 'howth');
+check('T17 howth keeps the 12:00 tour', [h17.best.slot, h17.best.window.startLocal, h17.status.code], [12, '12:00', 'RUN']);
+near('T17 noon score 97.33', h17.best.score, 97.33);
+near('T17 the 14:00 slot would have scored 100', h17.slots[1].score, 100);
+check('T17 reason says the scheduled tour is GO', /scheduled tour is GO/.test(h17.status.why), true);
 
 // ---------- T14. hour grid ----------
 // Dec 7, howth: rain 3 mm/h at 13:00 and gusts 65 at 15:00 (coastal limit 60), temp 12, wind 12 otherwise.
