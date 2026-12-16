@@ -130,7 +130,8 @@ function renderTiles(out, ctx, k) {
 
 /* ---------- map ---------- */
 function trendColour(c) { if (c === null || c === undefined) return '#4a6490'; return c <= -10 ? '#e5484d' : c <= -3 ? '#f5a524' : c >= 3 ? '#30a46c' : '#7d8fb0'; }
-function renderMap(out, ctx) {
+function renderMap(out, ctx, refit) {
+  if (refit === undefined) refit = true;
   if (typeof L === 'undefined') { $('map').innerHTML = '<p class="mute" style="padding:20px">The map could not load (no connection to the map library).</p>'; return; }
   if (!MAP) {
     MAP = L.map('map').setView([53.34, -6.2], 10);
@@ -140,11 +141,12 @@ function renderMap(out, ctx) {
   LAYER.clearLayers();
   const S = ctx.summary, hubIds = {}; out.results.forEach(r => { hubIds[r.unit.hub_station_id] = true; });
   const stById = {}; S.stations.forEach(s => { stById[s.id] = s; });
-  const pts = [];
+  const pts = [], mapped = {}, rmSel = S.route_map && S.route_map[SEL];
+  if (rmSel) rmSel.stations.forEach(s => { mapped[s.id] = true; });
   S.stations.forEach(s => {
     if (s.dep_H1_2026 === null) return;
     const demand = MAPMODE === 'demand', isHub = hubIds[String(s.id)];
-    L.circleMarker([s.lat, s.lon], { radius: demand ? 3 + Math.sqrt(s.dep_H1_2026) * 2.6 : 3, color: isHub ? '#fff' : '#0e1a2b', weight: isHub ? 2 : 1, fillColor: demand ? trendColour(s['change_vs_H1_2025_%']) : '#4a6490', fillOpacity: demand ? .85 : .5 })
+    L.circleMarker([s.lat, s.lon], { radius: (demand ? 3 + Math.sqrt(s.dep_H1_2026) * 2.6 : 3) + (mapped[s.id] ? 2 : 0), color: mapped[s.id] ? '#ffd166' : isHub ? '#fff' : '#0e1a2b', weight: mapped[s.id] ? 3 : isHub ? 2 : 1, fillColor: demand ? trendColour(s['change_vs_H1_2025_%']) : '#4a6490', fillOpacity: demand ? .85 : .5 })
       .bindTooltip(esc(s.name) + ' · ' + s.dep_H1_2026 + ' departures per hour (9-20h, Jan-Jun 2026)' + (s['change_vs_H1_2025_%'] !== null ? ' · ' + (s['change_vs_H1_2025_%'] > 0 ? '+' : '') + s['change_vs_H1_2025_%'] + '% vs 2025' : '')).addTo(LAYER);
   });
   const placed = {}; let westN = 0;
@@ -167,13 +169,13 @@ function renderMap(out, ctx) {
   hubStars.forEach(h => L.marker([h.lat, h.lon], { icon: L.divIcon({ className: 'pin', html: '<div style="color:#fff;font-size:16px;text-shadow:0 0 3px #000;width:22px;height:22px;text-align:center">★</div>', iconSize: [22, 22], iconAnchor: [11, 11] }), interactive: false }).addTo(LAYER));
   MAP.invalidateSize();
   const fit = MAPMODE === 'demand' ? S.stations.filter(s => s.dep_H1_2026 !== null).map(s => [s.lat, s.lon]) : pts;
-  if (fit.length) MAP.fitBounds(fit, { padding: [30, 30], maxZoom: MAPMODE === 'demand' ? 14 : 11 });
+  if (refit && fit.length) MAP.fitBounds(fit, { padding: [30, 30], maxZoom: MAPMODE === 'demand' ? 14 : 11 });
   $('legend').innerHTML = MAPMODE === 'demand'
     ? '<span><i style="background:#e5484d"></i>demand falling 10%+ vs 2025</span><span><i style="background:#f5a524"></i>falling 3-10%</span><span><i style="background:#7d8fb0"></i>steady</span><span><i style="background:#30a46c"></i>rising 3%+</span><span>Circle size = departures per hour (Dublinbikes, Jan-Jun 2026)' + src('S4') + '</span><span>★ hub station</span>'
     : MAPMODE === 'score' ? '<span><i style="background:' + scoreColour(55) + '"></i>low score</span><span><i style="background:' + scoreColour(85) + '"></i>85</span><span><i style="background:' + scoreColour(100) + '"></i>100</span><span>★ hub station · dashed blue = journey from hub (train-and-ride for coastal tours)</span>'
     : '<span><i style="background:#30a46c"></i>GO</span><span><i style="background:#f5a524"></i>GO-SHORT</span><span><i style="background:#e5484d"></i>NO-GO</span><span><i style="background:#6b7b85"></i>not offered</span><span>▶ = runs today · dashed outline = weather allows it but the guide runs another tour · ★ hub station</span>';
 }
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { MAPMODE = b.dataset.mode; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); if (OUT) renderMap(OUT, CTX); });
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { MAPMODE = b.dataset.mode; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); if (OUT) renderMap(OUT, CTX, true); });
 
 /* ---------- guide timeline ---------- */
 function renderTimeline(out, ctx) {
@@ -241,12 +243,17 @@ function renderDetail(out, ctx) {
   if (b.reasons && b.reasons.length) h += '<div class="flagbox"><b>Why:</b> ' + b.reasons.map(esc).join('<br>') + '</div>';
   h += '<p class="small">' + esc(st.text || '') + (st.why ? ' ' + esc(st.why) : '') + '</p>' + detailChart(r, ctx);
   h += '<h3>Inputs</h3><div class="kvs">' + kv('Bookings / min group', nn(u.bookings, ' / ' + u.min_group, 'S3')) + kv('Bikes at hub', nn(u.bikes, '', 'S3')) + kv('Tour length', nn(u.tour_hours, ' h', 'S3')) + kv('Journey from hub', nn(u.travel_mins, ' min', 'S3')) + '</div>';
-  if (hub && u.type !== 'coastal') h += '<h3>Big data for this hub</h3><p class="small">Hub station ' + esc(hub.station_name) + ' (id ' + hub.station_id + '): ' + nn(hub.mean_departures_per_hour_9_20h_H1_2026, ' departures per hour', 'S4') + ' (9-20h, Jan-Jun 2026), ' + nn(hub.trend_H1_2026_vs_H1_2025['change_%'] + '%', '', 'S4') + ' against the same months in 2025.</p>';
-  else if (hub) h += '<h3>Big data for this hub</h3><p class="small">Hub station ' + esc(hub.station_name) + ' (id ' + hub.station_id + ') is inland: ' + nn(hub.mean_departures_per_hour_9_20h_H1_2026, ' departures per hour', 'S4') + '. There is <b>no Dublinbikes station on the coast</b>, so for this tour the big data supports the weather response only, not local ridership.</p>';
+  const rm = ctx.summary.route_map && ctx.summary.route_map[u.unit];
+  if (rm) {
+    h += '<h3>Stations mapped to this route</h3>';
+    if (rm.n_stations) h += '<p class="small">Rule: stations ' + esc(rm.rule) + ' of the start point. <b>' + rm.n_stations + ' stations</b>, mean ' + nn(rm.mean_departures_per_hour_H1_2026, ' departures per hour', 'S4') + ' (Jan-Jun 2026). Nearest: ' + esc(rm.nearest.name) + ', ' + rm.nearest.km + ' km. Ringed in yellow on the map.</p><p class="mute small">' + rm.stations.slice(0, 8).map(s => esc(s.name) + ' ' + s.km + ' km').join(' · ') + (rm.n_stations > 8 ? ' · and ' + (rm.n_stations - 8) + ' more' : '') + '</p>';
+    else h += '<p class="small">No Dublinbikes station within 3 km (nearest: ' + esc(rm.nearest.name) + ', ' + rm.nearest.km + ' km). <b>For this route the big data supports the weather response only, not local ridership.</b></p>';
+  }
+  if (hub) h += '<p class="small">Guide hub: ' + esc(hub.station_name) + ' (id ' + hub.station_id + '), ' + nn(hub.mean_departures_per_hour_9_20h_H1_2026, ' departures per hour', 'S4') + ' (9-20h, Jan-Jun 2026), ' + nn(hub.trend_H1_2026_vs_H1_2025['change_%'] + '%', '', 'S4') + ' against the same months in 2025.</p>';
   if (u.notes) h += '<p class="small"><b>Note in the Sheet:</b> ' + esc(u.notes) + '</p>';
   $('detail').innerHTML = h;
 }
-window.select = unit => { SEL = unit; if (OUT) { renderPlan(OUT, CTX); renderDetail(OUT, CTX); document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
+window.select = unit => { SEL = unit; if (OUT) { renderPlan(OUT, CTX); renderDetail(OUT, CTX); renderMap(OUT, CTX, false); document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
 
 /* ---------- hour heat table ---------- */
 function renderHeat(out, ctx) {
@@ -268,6 +275,13 @@ function renderHeat(out, ctx) {
 
 /* ---------- resources and flags ---------- */
 function renderResources(out, ctx) {
+  const P = ctx.summary.policy_numbers, regions = ['south', 'north', 'city'];
+  const bikes = regions.reduce((x, rg) => x + (out.hubBikes[rg] || 0), 0), guidesOn = regions.filter(rg => out.guideOn[rg] !== 0).length;
+  const running = out.results.filter(r => r.status && r.status.code === 'RUN').length, riders = out.results.reduce((x, r) => x + ((r.status && r.status.riders) || 0), 0);
+  $('resbox').innerHTML = '<div class="insight"><b class="q">Resources (all values on this page are fictional)</b>' +
+    'Guides: <b>' + guidesOn + ' of 3</b> working today (one per region). Bikes: <b>' + bikes + '</b> at the hubs (up to ' + P.bikes_per_hub + ' per hub, ' + (3 * P.bikes_per_hub) + ' in all). Minimum group: <b>' + P.min_group + '</b>. ' +
+    'Tours per day, at most: <b>' + (out.winter ? '5 in winter time (South 1, North 1, City 3: Phoenix Park, Twilight, City-by-Night)' : '4 in summer time (South 1, North 1, City 2)') + '</b>. Today: <b>' + running + ' running</b>, ' + riders + ' rider places used.' +
+    '<div class="k"><b>If the weather, a note or a guide away allows fewer tours than are booked:</b> (1) each guide runs the highest-scoring destination in their region; (2) scores within ' + P.tie_margin_points + ' points: most bookings (up to the bikes at the hub) wins; (3) then the shorter journey; (4) bookings above the bikes at the hub are waitlisted; (5) customers of tours that do not run are offered the next tour or a refund by the Operations Manager.</div></div>';
   const flags = [];
   sorted(out).forEach(r => {
     const u = r.unit, f = [], st = r.status || {};
@@ -373,10 +387,36 @@ function darkTable(S) {
   hrs.forEach(h => { t += '<tr><td>' + pad(h) + ':00</td>' + mn.map((m, i) => { const v = d[i + 1][h]; return '<td><span class="hc" style="background:hsl(' + (250 - v * 20) + ',' + (30 + v * 40) + '%,' + (70 - v * 35) + '%);color:' + (v > .5 ? '#fff' : '#0e1a2b') + '">' + Math.round(v * 100) + '%</span></td>'; }).join('') + '</tr>'; });
   return '<div class="tw"><table class="heat">' + t + '</table></div><p class="mute small">Share of days on which the hour starts after sunset, local time, 5-minute era' + src('S4') + '.</p>';
 }
+
+let NUMCOND = 0;
+const NUMCONDS = [['Mild, daylight', { temp: 12, dark: false }], ['Cold (under 5 C)', { temp: 4, dark: false }], ['After dark', { temp: 12, dark: true }], ['Cold and after dark', { temp: 4, dark: true }]];
+function numbersTable(S, i) {
+  const F = S.weather_factors, P = S.policy_numbers, cond = NUMCONDS[i][1];
+  const rains = [['Dry', 0], ['Drizzle (0.05-0.5 mm/h)', 0.3], ['Light rain (0.5-2 mm/h)', 1], ['Heavy rain (over 2 mm/h)', 3]];
+  const winds = [['Wind under 15 km/h', 10], ['15-25', 20], ['25-35', 30], ['35-44', 40], ['45 or more', 50]];
+  let t = '<tr><th></th>' + winds.map(w => '<th>' + w[0] + '</th>').join('') + '</tr>';
+  rains.forEach(r => {
+    t += '<tr><td><b>' + r[0] + '</b></td>' + winds.map(w => {
+      const c = E.cellAction({ rain: r[1], wind: w[1], temp: cond.temp, dark: cond.dark }, F, P);
+      const lab = c.override.length ? 'cancel' : c.level === 'GO' ? 'GO' : c.level === 'GO-SHORT' ? 'shorten' : 'cancel';
+      const colr = c.level === 'GO' ? '#30a46c' : c.level === 'GO-SHORT' ? '#f5a524' : '#e5484d';
+      return '<td><span class="hc" style="background:' + colr + ';color:' + (c.level === 'GO-SHORT' ? '#1d1d1d' : '#fff') + '" title="' + (c.override.length ? 'safety override: ' + c.override.join(', ') : 'score ' + c.score.toFixed(1)) + '">' + (c.override.length ? '✕ ' + lab : Math.round(c.score) + ' ' + lab) + '</span></td>';
+    }).join('') + '</tr>';
+  });
+  return t;
+}
+window.setCond = i => { NUMCOND = i; $('numtab').innerHTML = numbersTable(CTX.summary, i); document.querySelectorAll('.condbtn').forEach((b, k) => b.classList.toggle('on', k === i)); };
+function numbersCard(S) {
+  const P = S.policy_numbers;
+  return '<div class="card"><h2>What "too wet or windy" means in numbers' + src('S4', 'S5') + '</h2><p class="mute small">Score = 100 × the product of the factors (rain, mean wind, temperature, after dark). <b>GO</b> is 85 or more, <b>shorten</b> (GO-SHORT) is 70 to 84, <b>cancel</b> is below 70, and a safety override always cancels: rain over ' + P.rain_nogo_mm_per_h + ' mm/h, mean wind ' + P.mean_wind_nogo_kmh + ' km/h or more, gusts ' + P.gust_nogo_kmh.coastal + ' km/h or more on coastal tours (' + P.gust_nogo_kmh.city + ' in the city).</p>' +
+    '<div class="seg" style="margin-bottom:8px">' + NUMCONDS.map((c, k) => '<button class="condbtn' + (k === 0 ? ' on' : '') + '" onclick="setCond(' + k + ')">' + c[0] + '</button>').join('') + '</div>' +
+    '<div class="tw"><table class="heat" id="numtab">' + numbersTable(S, 0) + '</table></div>' +
+    '<p class="mute small"><b>Reroute:</b> when a destination is shortened or cancelled, its region\'s guide runs the best-scoring other destination in that region (Bray, then Killiney or South Bull Wall; Howth, then Portmarnock or Dollymount). Scores within ' + P.tie_margin_points + ' points are settled by bookings. <b>Evidence:</b> the factors come from Dublinbikes demand joined to past weather; the cancel limits are operator precautions. <b>Test:</b> in 5 years of hours, demand was 0.92 of ideal in GO hours, 0.80 in GO-SHORT and 0.63 in NO-GO hours (5-minute era); 0.94, 0.84 and 0.70 in the independent 30-minute era. Cold or dark can move a tour down a level.</p></div>';
+}
 function renderSeason(ctx) {
   const S = ctx.summary, w = S.network.hourly_profile_weekday, we = S.network.hourly_profile_weekend;
   const hrs = Object.keys(w).map(Number);
-  $('season').innerHTML =
+  $('season').innerHTML = numbersCard(S) +
     '<div class="card"><h2>What the big data says about weather <span class="mute" style="font-weight:400;font-size:13px">· controlled effects on cycling demand (5-minute era, ' + S.coverage.raw_rows_5min_era.toLocaleString('en-IE') + ' raw rows)' + src('S4') + '</span></h2>' + effectsChart(S) +
     '<p class="mute small">Bars = effect on departures per station-hour against a dry, calm, 10-15°C daylight hour, with hour, weekday, month and year held constant. White whisker = 95% range. These are public-bike riders in the city: a proxy for tour demand, not bookings. Gusts: 40-70 km/h cost about 5-7%; over 70 km/h cost ' + S.gust_effects_percent['gust_band_>70'][1] + '%.</p></div>' +
     '<div class="grid"><div class="card"><h2>Hour of day: weekday against weekend' + src('S4') + '</h2>' + lineChart([{ name: 'Weekday', col: '#6ea8fe', pts: hrs.map(h => [h, w[h]]) }, { name: 'Weekend', col: '#f5a524', pts: hrs.map(h => [h, we[h]]) }], 520, 220) + '<p class="mute small">Departures per station-hour (local time). Weekday peaks are commuting; weekends are a flat leisure plateau from 11:00 to 16:00, which is the hours that matter for tours.</p></div>' +
@@ -394,19 +434,20 @@ function renderMethod(ctx) {
   const S = ctx.summary, P = S.policy_numbers, F = S.weather_factors, cov = S.coverage;
   $('method').innerHTML =
     '<div class="card"><h2>How it works</h2><p>Tour Coordinator → this page → <b>Google Sheet</b> (read live) + <b>Open-Meteo forecast</b> (live) + <b>Met Éireann warnings</b> (live) + stored <b>Dublinbikes x weather summary</b> → code applies the Decision Policy → an <b>AI model</b> (key held only in a server-side Worker, never in this page) explains the results. Code computes; the AI explains.</p></div>' +
-    '<div class="card"><h2>Sources</h2><div class="tw"><table><tr><th></th><th>Source</th><th>Publisher</th><th>Address</th><th>Licence / attribution</th></tr>' +
-    '<tr><td>S1</td><td>Hourly forecast and sunset</td><td>Open-Meteo</td><td>api.open-meteo.com/v1/forecast</td><td>CC BY 4.0, Open-Meteo.com; updates hourly</td></tr>' +
-    '<tr><td>S2</td><td>Weather warnings</td><td>Met Éireann</td><td>met.ie/Open_Data/json/warning_IRELAND.json</td><td>CC BY 4.0 plus: warning text must not be altered and must be kept current; updates every minute</td></tr>' +
-    '<tr><td>S3</td><td>Tours, bookings, guides, bikes (fictional)</td><td>Our own Google Sheet</td><td>published CSV link</td><td>Fictional data</td></tr>' +
-    '<tr><td>S4</td><td>Bike-share history, ' + cov.raw_rows_total.toLocaleString('en-IE') + ' rows, ' + cov.first_month + ' to ' + cov.last_month + '</td><td>Dublin City Council / Smart Dublin</td><td>' + esc(S.sources.big_data.link) + '</td><td>CC BY 4.0; downloaded ' + esc(S.sources.big_data.downloaded) + '</td></tr>' +
-    '<tr><td>S4</td><td>Historical weather (ERA5)</td><td>Open-Meteo</td><td>archive-api.open-meteo.com</td><td>CC BY 4.0; times are UTC; one grid cell for the city, Dollymount, Howth and Portmarnock</td></tr>' +
-    '<tr><td>S5</td><td>Decision Policy and engine</td><td>Our own code</td><td>policy.md, engine.js</td><td>Tested: tests.js</td></tr></table></div></div>' +
+    '<div class="card"><h2>Source records</h2><div class="tw"><table><tr><th></th><th>Source (what it is)</th><th>Publisher and address (dataset page, not a file)</th><th>Licence or attribution</th><th>Fields used</th><th>Updates</th></tr>' +
+    '<tr><td>S1</td><td>Open-Meteo weather forecast</td><td>Open-Meteo.com · https://open-meteo.com · API: https://api.open-meteo.com/v1/forecast</td><td>CC BY 4.0, attribution to Open-Meteo.com</td><td>temperature_2m, precipitation, wind_speed_10m, wind_gusts_10m, visibility (hourly); sunrise, sunset (daily)</td><td>hourly; read at every question</td></tr>' +
+    '<tr><td>S2</td><td>Weather warnings, Ireland</td><td>Met Éireann · https://www.met.ie/Open_Data/json/warning_IRELAND.json (description: https://www.met.ie/Open_Data/Warnings/Met_Eireann_Warning_description_June2020.pdf)</td><td>CC BY 4.0 plus: warning text must not be altered and must be kept current</td><td>level, type, regions (county codes), onset, expiry, headline, description</td><td>every 60 seconds; read at every question</td></tr>' +
+    '<tr><td>S3</td><td>Tours, bookings, guides, bikes (fictional)</td><td>Our own Google Sheet (published CSV link, shared view-only with the lecturer)</td><td>Fictional data</td><td>18 columns, one row per tour option (see the data dictionary)</td><td>whenever a cell is edited; read at every question</td></tr>' +
+    '<tr><td>S4a</td><td><b>Big dataset:</b> Dublinbikes station status history, ' + cov.raw_rows_total.toLocaleString('en-IE') + ' rows in ' + cov.files_used + ' monthly files (the portal lists ' + (cov.files_used + cov.skipped_or_empty_files.length) + '; ' + cov.skipped_or_empty_files.length + ' empty stubs skipped), ' + cov.first_month + ' to ' + cov.last_month + '</td><td>Dublin City Council / Smart Dublin · dataset page ' + esc(S.sources.big_data.link) + ' (also https://data.gov.ie/dataset/dublinbikes-api)</td><td>CC BY 4.0; downloaded ' + esc(S.sources.big_data.downloaded) + '</td><td>station_id, last_reported (or TIME), num_bikes_available, num_docks_available, capacity, name, lat, lon, status</td><td>new monthly files; rebuilt by ingest.py</td></tr>' +
+    '<tr><td>S4b</td><td><b>Second dataset:</b> Open-Meteo Historical Weather API (ERA5 reanalysis), hourly, 1 Oct 2021 to 30 Jun 2026, 7 places, 291,312 rows</td><td>Open-Meteo.com · https://open-meteo.com/en/docs/historical-weather-api (Copernicus ERA5)</td><td>CC BY 4.0; times are UTC; one grid cell for the city, Dollymount, Howth and Portmarnock</td><td>temperature_2m, precipitation, wind_speed_10m, wind_gusts_10m, cloud_cover; sunrise, sunset</td><td>daily; stored once by weather.py</td></tr>' +
+    '<tr><td>S5</td><td>Decision Policy and engine</td><td>Our own code: policy.md, engine.js</td><td>Tested: tests.js</td><td>all of the above</td><td>on each change</td></tr></table></div></div>' +
     '<div class="card"><h2>Decision Policy numbers (from the data)</h2><div class="tw"><table><tr><th>Rule</th><th>Value</th></tr>' +
     '<tr><td>GO at or above / GO-SHORT from</td><td>' + P.go_at_or_above + ' / ' + P.go_short_from + '</td></tr><tr><td>Tie margin (then most bookings, then shorter journey)</td><td>' + P.tie_margin_points + ' points</td></tr>' +
     '<tr><td>Safety: rain / gusts coastal / gusts city / mean wind / visibility (low-light tours)</td><td>over ' + P.rain_nogo_mm_per_h + ' mm/h · ' + P.gust_nogo_kmh.coastal + ' · ' + P.gust_nogo_kmh.city + ' · ' + P.mean_wind_nogo_kmh + ' km/h · under ' + P.visibility_nogo_m + ' m</td></tr>' +
     '<tr><td>Daylight buffer; minimum group; bikes per hub</td><td>' + P.daylight_buffer_minutes + ' min · ' + P.min_group + ' · ' + P.bikes_per_hub + '</td></tr>' +
     '<tr><td>Factor: rain (mm/h)</td><td>' + fl(F.rain_mm_per_h) + '</td></tr><tr><td>Factor: mean wind (km/h)</td><td>' + fl(F.mean_wind_kmh) + '</td></tr><tr><td>Factor: temperature (°C)</td><td>' + fl(F.temperature_c) + '</td></tr><tr><td>Factor: after dark</td><td>' + F.after_dark + '</td></tr></table></div><p class="mute small">Each factor is 1 + the controlled effect from the Dublinbikes x weather model, rounded to two decimals. An hour scores 100 × the product of its four factors, capped at 100.</p></div>' +
     '<div class="card"><h2>Data preparation (rows and departures before and after)</h2><div class="tw"><table><tr><th>Step</th><th>Station-hours</th><th>Departures</th></tr>' + S.preparation.map(p => '<tr><td>' + esc(p.step) + '</td><td>' + p.station_hours.toLocaleString('en-IE') + '</td><td>' + p.departures.toLocaleString('en-IE') + '</td></tr>').join('') + '</table></div>' +
+    '<details><summary>Counts per file: all ' + S.files.length + ' monthly files used (rows before cleaning; no duplicates or implausible values were found)</summary><div class="tw"><table><tr><th>Month</th><th>Era</th><th>Raw rows</th><th>Days covered</th><th>Stations</th><th>Inferred departures</th></tr>' + S.files.map(f => '<tr><td>' + f.month + '</td><td>' + f.era + '</td><td>' + f.raw_rows.toLocaleString('en-IE') + '</td><td>' + f.days_covered + '</td><td>' + f.stations + '</td><td>' + f.departures.toLocaleString('en-IE') + '</td></tr>').join('') + '<tr><td><b>Total</b></td><td></td><td><b>' + S.files.reduce((x, f) => x + f.raw_rows, 0).toLocaleString('en-IE') + '</b></td><td></td><td></td><td></td></tr></table></div></details>' +
     '<p class="mute small">Gaps: ' + esc(cov.skipped_or_empty_files.join(', ')) + ' were empty or stub files; partial months: ' + esc(Object.keys(cov.partial_months_days_covered).map(k => k + ' (' + cov.partial_months_days_covered[k] + ' days)').join(', ')) + '. The publisher also lists no files for 2024-03 and 2024-04.</p></div>' +
     '<div class="card"><h2>Limits</h2><ul>' + S.limits.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul></div>' +
     '<div class="card"><h2>Decision Policy (full text)</h2><pre class="policy">' + policyHtml(ctx.policyText) + '</pre></div>' +
