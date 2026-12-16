@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08",
+ "built": "2026-12-16",
  "purpose": "Stored summary read by the tour decision tool. Computed once from the Dublinbikes files; contains no raw rows.",
  "sources": {
   "big_data": {
@@ -189,6 +189,908 @@
   "rain_nogo_mm_per_h": 2,
   "visibility_nogo_m": 1000
  },
+ "route_map": {
+  "phoenix_park": {
+   "rule": "within 3 km",
+   "n_stations": 13,
+   "mean_departures_per_hour_H1_2026": 1.32,
+   "nearest": {
+    "name": "Kilmainham Gaol",
+    "id": 97,
+    "km": 2.01
+   },
+   "stations": [
+    {
+     "id": 97,
+     "name": "Kilmainham Gaol",
+     "km": 2.01,
+     "dep": 1.58
+    },
+    {
+     "id": 83,
+     "name": "Emmet Road",
+     "km": 2.21,
+     "dep": 1.07
+    },
+    {
+     "id": 96,
+     "name": "Kilmainham Lane",
+     "km": 2.26,
+     "dep": 0.53
+    },
+    {
+     "id": 94,
+     "name": "Heuston Station (Car Park)",
+     "km": 2.34,
+     "dep": 0.65
+    },
+    {
+     "id": 93,
+     "name": "Heuston Station (Central)",
+     "km": 2.41,
+     "dep": 0.54
+    },
+    {
+     "id": 95,
+     "name": "Royal Hospital",
+     "km": 2.54,
+     "dep": 1.59
+    },
+    {
+     "id": 85,
+     "name": "Rothe Abbey",
+     "km": 2.55,
+     "dep": 0.87
+    },
+    {
+     "id": 92,
+     "name": "Heuston Bridge (North)",
+     "km": 2.64,
+     "dep": 2.1
+    },
+    {
+     "id": 86,
+     "name": "Parkgate Street",
+     "km": 2.67,
+     "dep": 2.14
+    },
+    {
+     "id": 82,
+     "name": "Mount Brown",
+     "km": 2.68,
+     "dep": 0.66
+    },
+    {
+     "id": 100,
+     "name": "Heuston Bridge (South)",
+     "km": 2.69,
+     "dep": 2.83
+    },
+    {
+     "id": 84,
+     "name": "Brookfield Road",
+     "km": 2.71,
+     "dep": 0.93
+    },
+    {
+     "id": 80,
+     "name": "St James Hospital (Luas)",
+     "km": 2.93,
+     "dep": 1.61
+    }
+   ]
+  },
+  "phoenix_twilight": {
+   "rule": "within 3 km",
+   "n_stations": 13,
+   "mean_departures_per_hour_H1_2026": 1.32,
+   "nearest": {
+    "name": "Kilmainham Gaol",
+    "id": 97,
+    "km": 2.01
+   },
+   "stations": [
+    {
+     "id": 97,
+     "name": "Kilmainham Gaol",
+     "km": 2.01,
+     "dep": 1.58
+    },
+    {
+     "id": 83,
+     "name": "Emmet Road",
+     "km": 2.21,
+     "dep": 1.07
+    },
+    {
+     "id": 96,
+     "name": "Kilmainham Lane",
+     "km": 2.26,
+     "dep": 0.53
+    },
+    {
+     "id": 94,
+     "name": "Heuston Station (Car Park)",
+     "km": 2.34,
+     "dep": 0.65
+    },
+    {
+     "id": 93,
+     "name": "Heuston Station (Central)",
+     "km": 2.41,
+     "dep": 0.54
+    },
+    {
+     "id": 95,
+     "name": "Royal Hospital",
+     "km": 2.54,
+     "dep": 1.59
+    },
+    {
+     "id": 85,
+     "name": "Rothe Abbey",
+     "km": 2.55,
+     "dep": 0.87
+    },
+    {
+     "id": 92,
+     "name": "Heuston Bridge (North)",
+     "km": 2.64,
+     "dep": 2.1
+    },
+    {
+     "id": 86,
+     "name": "Parkgate Street",
+     "km": 2.67,
+     "dep": 2.14
+    },
+    {
+     "id": 82,
+     "name": "Mount Brown",
+     "km": 2.68,
+     "dep": 0.66
+    },
+    {
+     "id": 100,
+     "name": "Heuston Bridge (South)",
+     "km": 2.69,
+     "dep": 2.83
+    },
+    {
+     "id": 84,
+     "name": "Brookfield Road",
+     "km": 2.71,
+     "dep": 0.93
+    },
+    {
+     "id": 80,
+     "name": "St James Hospital (Luas)",
+     "km": 2.93,
+     "dep": 1.61
+    }
+   ]
+  },
+  "city_by_night": {
+   "rule": "within 1 km",
+   "n_stations": 36,
+   "mean_departures_per_hour_H1_2026": 2.2,
+   "nearest": {
+    "name": "Princes Street / O'Connell Street",
+    "id": 33,
+    "km": 0.09
+   },
+   "stations": [
+    {
+     "id": 33,
+     "name": "Princes Street / O'Connell Street",
+     "km": 0.09,
+     "dep": 4.57
+    },
+    {
+     "id": 24,
+     "name": "Cathal Brugha Street",
+     "km": 0.27,
+     "dep": 2.74
+    },
+    {
+     "id": 31,
+     "name": "Parnell Street",
+     "km": 0.34,
+     "dep": 3.04
+    },
+    {
+     "id": 45,
+     "name": "Deverell Place",
+     "km": 0.38,
+     "dep": 1.14
+    },
+    {
+     "id": 23,
+     "name": "Custom House",
+     "km": 0.43,
+     "dep": 2.41
+    },
+    {
+     "id": 40,
+     "name": "Jervis Street",
+     "km": 0.45,
+     "dep": 2.74
+    },
+    {
+     "id": 77,
+     "name": "Wolfe Tone Street",
+     "km": 0.49,
+     "dep": 2.51
+    },
+    {
+     "id": 38,
+     "name": "Talbot Street",
+     "km": 0.52,
+     "dep": 2.91
+    },
+    {
+     "id": 30,
+     "name": "Parnell Square North",
+     "km": 0.55,
+     "dep": 0.73
+    },
+    {
+     "id": 22,
+     "name": "Townsend Street",
+     "km": 0.57,
+     "dep": 2.74
+    },
+    {
+     "id": 16,
+     "name": "Georges Quay",
+     "km": 0.6,
+     "dep": 2.22
+    },
+    {
+     "id": 14,
+     "name": "Fownes Street Upper",
+     "km": 0.61,
+     "dep": 3.82
+    },
+    {
+     "id": 59,
+     "name": "Denmark Street Great",
+     "km": 0.65,
+     "dep": 1.03
+    },
+    {
+     "id": 3,
+     "name": "Bolton Street",
+     "km": 0.65,
+     "dep": 2.18
+    },
+    {
+     "id": 29,
+     "name": "Ormond Quay Upper",
+     "km": 0.67,
+     "dep": 2.64
+    },
+    {
+     "id": 15,
+     "name": "Hardwicke Street",
+     "km": 0.69,
+     "dep": 1.03
+    },
+    {
+     "id": 28,
+     "name": "Mountjoy Square West",
+     "km": 0.73,
+     "dep": 2.4
+    },
+    {
+     "id": 10,
+     "name": "Dame Street",
+     "km": 0.78,
+     "dep": 2.21
+    },
+    {
+     "id": 9,
+     "name": "Exchequer Street",
+     "km": 0.78,
+     "dep": 4.65
+    },
+    {
+     "id": 111,
+     "name": "Mountjoy Square East",
+     "km": 0.81,
+     "dep": 1.26
+    },
+    {
+     "id": 109,
+     "name": "Buckingham Street Lower",
+     "km": 0.83,
+     "dep": 1.23
+    },
+    {
+     "id": 61,
+     "name": "Hardwicke Place",
+     "km": 0.83,
+     "dep": 0.65
+    },
+    {
+     "id": 102,
+     "name": "Western Way",
+     "km": 0.83,
+     "dep": 1.0
+    },
+    {
+     "id": 8,
+     "name": "Custom House Quay",
+     "km": 0.84,
+     "dep": 2.83
+    },
+    {
+     "id": 101,
+     "name": "King Street North",
+     "km": 0.88,
+     "dep": 1.32
+    },
+    {
+     "id": 32,
+     "name": "Pearse Street",
+     "km": 0.9,
+     "dep": 3.85
+    },
+    {
+     "id": 4,
+     "name": "Greek Street",
+     "km": 0.9,
+     "dep": 1.54
+    },
+    {
+     "id": 2,
+     "name": "Blessington Street",
+     "km": 0.93,
+     "dep": 1.42
+    },
+    {
+     "id": 21,
+     "name": "Leinster Street South",
+     "km": 0.94,
+     "dep": 3.55
+    },
+    {
+     "id": 98,
+     "name": "Frederick Street South",
+     "km": 0.95,
+     "dep": 1.81
+    },
+    {
+     "id": 116,
+     "name": "Broadstone",
+     "km": 0.97,
+     "dep": 0.86
+    },
+    {
+     "id": 6,
+     "name": "Christchurch Place",
+     "km": 0.97,
+     "dep": 1.7
+    },
+    {
+     "id": 27,
+     "name": "Molesworth Street",
+     "km": 0.97,
+     "dep": 2.91
+    },
+    {
+     "id": 44,
+     "name": "Upper Sherrard Street",
+     "km": 0.98,
+     "dep": 1.21
+    },
+    {
+     "id": 79,
+     "name": "Eccles Street East",
+     "km": 0.99,
+     "dep": 1.05
+    },
+    {
+     "id": 1,
+     "name": "Clarendon Row",
+     "km": 1.0,
+     "dep": 3.45
+    }
+   ]
+  },
+  "bray": {
+   "rule": "none within 3 km",
+   "n_stations": 0,
+   "mean_departures_per_hour_H1_2026": null,
+   "nearest": {
+    "name": "Herbert Place",
+    "id": 19,
+    "km": 17.8
+   },
+   "stations": []
+  },
+  "killiney": {
+   "rule": "none within 3 km",
+   "n_stations": 0,
+   "mean_departures_per_hour_H1_2026": null,
+   "nearest": {
+    "name": "Barrow Street",
+    "id": 70,
+    "km": 11.92
+   },
+   "stations": []
+  },
+  "south_bull_wall": {
+   "rule": "none within 3 km",
+   "n_stations": 0,
+   "mean_departures_per_hour_H1_2026": null,
+   "nearest": {
+    "name": "South Dock Road",
+    "id": 91,
+    "km": 4.07
+   },
+   "stations": []
+  },
+  "howth": {
+   "rule": "none within 3 km",
+   "n_stations": 0,
+   "mean_departures_per_hour_H1_2026": null,
+   "nearest": {
+    "name": "The Point",
+    "id": 67,
+    "km": 11.86
+   },
+   "stations": []
+  },
+  "portmarnock": {
+   "rule": "none within 3 km",
+   "n_stations": 0,
+   "mean_departures_per_hour_H1_2026": null,
+   "nearest": {
+    "name": "The Point",
+    "id": 67,
+    "km": 10.81
+   },
+   "stations": []
+  },
+  "dollymount": {
+   "rule": "none within 3 km",
+   "n_stations": 0,
+   "mean_departures_per_hour_H1_2026": null,
+   "nearest": {
+    "name": "The Point",
+    "id": 67,
+    "km": 6.1
+   },
+   "stations": []
+  }
+ },
+ "files": [
+  {
+   "month": "2021-10",
+   "era": "30min",
+   "raw_rows": 163384,
+   "days_covered": 31,
+   "stations": 110,
+   "departures": 87585
+  },
+  {
+   "month": "2021-11",
+   "era": "30min",
+   "raw_rows": 158981,
+   "days_covered": 30,
+   "stations": 111,
+   "departures": 84249
+  },
+  {
+   "month": "2021-12",
+   "era": "30min",
+   "raw_rows": 165168,
+   "days_covered": 31,
+   "stations": 111,
+   "departures": 64759
+  },
+  {
+   "month": "2022-01",
+   "era": "30min",
+   "raw_rows": 163699,
+   "days_covered": 31,
+   "stations": 111,
+   "departures": 68754
+  },
+  {
+   "month": "2022-02",
+   "era": "30min",
+   "raw_rows": 147840,
+   "days_covered": 28,
+   "stations": 110,
+   "departures": 71322
+  },
+  {
+   "month": "2022-03",
+   "era": "30min",
+   "raw_rows": 163460,
+   "days_covered": 31,
+   "stations": 110,
+   "departures": 85974
+  },
+  {
+   "month": "2022-04",
+   "era": "30min",
+   "raw_rows": 158461,
+   "days_covered": 30,
+   "stations": 113,
+   "departures": 85073
+  },
+  {
+   "month": "2022-05",
+   "era": "30min",
+   "raw_rows": 166544,
+   "days_covered": 31,
+   "stations": 112,
+   "departures": 98574
+  },
+  {
+   "month": "2022-06",
+   "era": "30min",
+   "raw_rows": 161280,
+   "days_covered": 30,
+   "stations": 112,
+   "departures": 94229
+  },
+  {
+   "month": "2022-07",
+   "era": "30min",
+   "raw_rows": 166754,
+   "days_covered": 31,
+   "stations": 113,
+   "departures": 100453
+  },
+  {
+   "month": "2022-08",
+   "era": "30min",
+   "raw_rows": 168144,
+   "days_covered": 31,
+   "stations": 113,
+   "departures": 103316
+  },
+  {
+   "month": "2022-09",
+   "era": "30min",
+   "raw_rows": 154923,
+   "days_covered": 30,
+   "stations": 113,
+   "departures": 91859
+  },
+  {
+   "month": "2022-10",
+   "era": "30min",
+   "raw_rows": 168433,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 96303
+  },
+  {
+   "month": "2022-11",
+   "era": "30min",
+   "raw_rows": 162607,
+   "days_covered": 30,
+   "stations": 113,
+   "departures": 90954
+  },
+  {
+   "month": "2022-12",
+   "era": "30min",
+   "raw_rows": 168144,
+   "days_covered": 31,
+   "stations": 113,
+   "departures": 71572
+  },
+  {
+   "month": "2023-01",
+   "era": "30min",
+   "raw_rows": 168144,
+   "days_covered": 31,
+   "stations": 113,
+   "departures": 82184
+  },
+  {
+   "month": "2023-02",
+   "era": "30min",
+   "raw_rows": 152903,
+   "days_covered": 28,
+   "stations": 114,
+   "departures": 82131
+  },
+  {
+   "month": "2023-03",
+   "era": "30min",
+   "raw_rows": 169844,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 88243
+  },
+  {
+   "month": "2023-04",
+   "era": "30min",
+   "raw_rows": 164160,
+   "days_covered": 30,
+   "stations": 114,
+   "departures": 85329
+  },
+  {
+   "month": "2023-05",
+   "era": "30min",
+   "raw_rows": 169367,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 102287
+  },
+  {
+   "month": "2023-06",
+   "era": "30min",
+   "raw_rows": 163590,
+   "days_covered": 30,
+   "stations": 114,
+   "departures": 96315
+  },
+  {
+   "month": "2023-07",
+   "era": "30min",
+   "raw_rows": 169632,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 91348
+  },
+  {
+   "month": "2023-08",
+   "era": "30min",
+   "raw_rows": 169404,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 92523
+  },
+  {
+   "month": "2023-09",
+   "era": "30min",
+   "raw_rows": 164046,
+   "days_covered": 30,
+   "stations": 114,
+   "departures": 91298
+  },
+  {
+   "month": "2023-10",
+   "era": "30min",
+   "raw_rows": 169746,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 93265
+  },
+  {
+   "month": "2023-12",
+   "era": "30min",
+   "raw_rows": 169518,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 71360
+  },
+  {
+   "month": "2024-01",
+   "era": "30min",
+   "raw_rows": 169062,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 79381
+  },
+  {
+   "month": "2024-02",
+   "era": "30min",
+   "raw_rows": 158574,
+   "days_covered": 29,
+   "stations": 114,
+   "departures": 81381
+  },
+  {
+   "month": "2024-05",
+   "era": "5min",
+   "raw_rows": 596230,
+   "days_covered": 30,
+   "stations": 114,
+   "departures": 137304
+  },
+  {
+   "month": "2024-06",
+   "era": "5min",
+   "raw_rows": 597669,
+   "days_covered": 30,
+   "stations": 114,
+   "departures": 133039
+  },
+  {
+   "month": "2024-07",
+   "era": "5min",
+   "raw_rows": 634174,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 146189
+  },
+  {
+   "month": "2024-09",
+   "era": "5min",
+   "raw_rows": 53996,
+   "days_covered": 3,
+   "stations": 114,
+   "departures": 11242
+  },
+  {
+   "month": "2024-10",
+   "era": "5min",
+   "raw_rows": 635106,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 147676
+  },
+  {
+   "month": "2024-11",
+   "era": "5min",
+   "raw_rows": 606622,
+   "days_covered": 30,
+   "stations": 114,
+   "departures": 133759
+  },
+  {
+   "month": "2024-12",
+   "era": "5min",
+   "raw_rows": 605009,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 104873
+  },
+  {
+   "month": "2025-01",
+   "era": "5min",
+   "raw_rows": 608128,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 109249
+  },
+  {
+   "month": "2025-02",
+   "era": "5min",
+   "raw_rows": 547552,
+   "days_covered": 28,
+   "stations": 114,
+   "departures": 108402
+  },
+  {
+   "month": "2025-03",
+   "era": "5min",
+   "raw_rows": 629103,
+   "days_covered": 31,
+   "stations": 114,
+   "departures": 134068
+  },
+  {
+   "month": "2025-04",
+   "era": "5min",
+   "raw_rows": 610962,
+   "days_covered": 30,
+   "stations": 114,
+   "departures": 132927
+  },
+  {
+   "month": "2025-05",
+   "era": "5min",
+   "raw_rows": 640308,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 148307
+  },
+  {
+   "month": "2025-06",
+   "era": "5min",
+   "raw_rows": 606948,
+   "days_covered": 30,
+   "stations": 115,
+   "departures": 134779
+  },
+  {
+   "month": "2025-07",
+   "era": "5min",
+   "raw_rows": 601170,
+   "days_covered": 30,
+   "stations": 115,
+   "departures": 143124
+  },
+  {
+   "month": "2025-08",
+   "era": "5min",
+   "raw_rows": 639029,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 142687
+  },
+  {
+   "month": "2025-09",
+   "era": "5min",
+   "raw_rows": 622950,
+   "days_covered": 30,
+   "stations": 115,
+   "departures": 145558
+  },
+  {
+   "month": "2025-10",
+   "era": "5min",
+   "raw_rows": 642050,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 151435
+  },
+  {
+   "month": "2025-11",
+   "era": "5min",
+   "raw_rows": 613896,
+   "days_covered": 30,
+   "stations": 115,
+   "departures": 134136
+  },
+  {
+   "month": "2025-12",
+   "era": "5min",
+   "raw_rows": 614521,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 114430
+  },
+  {
+   "month": "2026-01",
+   "era": "5min",
+   "raw_rows": 470766,
+   "days_covered": 24,
+   "stations": 115,
+   "departures": 87098
+  },
+  {
+   "month": "2026-02",
+   "era": "5min",
+   "raw_rows": 454623,
+   "days_covered": 24,
+   "stations": 115,
+   "departures": 88088
+  },
+  {
+   "month": "2026-03",
+   "era": "5min",
+   "raw_rows": 625668,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 130329
+  },
+  {
+   "month": "2026-04",
+   "era": "5min",
+   "raw_rows": 617218,
+   "days_covered": 30,
+   "stations": 115,
+   "departures": 137004
+  },
+  {
+   "month": "2026-05",
+   "era": "5min",
+   "raw_rows": 637304,
+   "days_covered": 31,
+   "stations": 115,
+   "departures": 140277
+  },
+  {
+   "month": "2026-06",
+   "era": "5min",
+   "raw_rows": 606511,
+   "days_covered": 30,
+   "stations": 115,
+   "departures": 131769
+  }
+ ],
  "stations": [
   {
    "id": 1,
@@ -2068,7 +2970,7 @@
  ],
  "limits": [
   "Effects describe public-bike demand in the city; they are a proxy for tour demand, not bookings.",
-  "No Dublinbikes station on the north coast; the coastal evidence is the weather response only.",
+  "No Dublinbikes station on the north coast or the south coast beyond the docklands; for the six coastal routes the evidence is the weather response only.",
   "Safety limits (45, 60, 70 km/h, 2 mm/h, 1,000 m visibility) are operator precautions, not derived from the data.",
   "The after-dark factor comes from riders on lit city streets; Phoenix Park is darker, so the Twilight tour is less well evidenced.",
   "ERA5 history cannot tell the city, Dollymount, Howth and Portmarnock apart.",
