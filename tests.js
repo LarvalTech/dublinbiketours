@@ -242,4 +242,27 @@ check('T14 hour 12 clean, 100', [g14[2].h, g14[2].flags.length, Math.round(g14[2
 check('T14 hour 13 flags rain', g14[3].flags, ['rain 3 mm/h']);
 check('T14 hour 15 flags gusts', g14[5].flags, ['gusts 65 km/h']);
 
+// ---------- T15. Weather condition -> score and action (the plain-numbers table) ----------
+// Hand work (mild 12 C, daylight unless stated): dry wind 12 = 1 x 1 = 100 GO. Drizzle 0.3, wind 30 = 0.91 x 0.91 = 82.81 GO-SHORT.
+// Light rain 1, wind 12 = 0.79 GO-SHORT. Light rain 1, wind 40 = 0.79 x 0.78 = 61.62 NO-GO by score. Dry wind 40 = 0.78 GO-SHORT.
+// Drizzle 0.3, wind 20 = 0.91 x 0.96 = 87.36 GO. Dry wind 30, 4 C, after dark = 0.91 x 0.93 x 0.94 = 79.55 GO-SHORT.
+// Wind 50 (>= 45) and rain 3 (> 2) are overrides: NO-GO. Gust 65 is an override for coastal (limit 60) but not for city (limit 70).
+function ca(c) { return E.cellAction(c, F, P); }
+near('T15 dry calm 100', ca({ rain: 0, wind: 12 }).score, 100);
+check('T15 dry calm GO', ca({ rain: 0, wind: 12 }).level, 'GO');
+near('T15 drizzle + wind 30 = 82.81', ca({ rain: 0.3, wind: 30 }).score, 82.81);
+check('T15 drizzle + wind 30 GO-SHORT', ca({ rain: 0.3, wind: 30 }).level, 'GO-SHORT');
+near('T15 light rain calm = 79', ca({ rain: 1, wind: 12 }).score, 79);
+check('T15 light rain calm GO-SHORT', ca({ rain: 1, wind: 12 }).level, 'GO-SHORT');
+near('T15 light rain + wind 40 = 61.62', ca({ rain: 1, wind: 40 }).score, 61.62);
+check('T15 light rain + wind 40 NO-GO by score, no override', [ca({ rain: 1, wind: 40 }).level, ca({ rain: 1, wind: 40 }).override], ['NO-GO', []]);
+check('T15 dry wind 40 = 78 GO-SHORT', [Math.round(ca({ rain: 0, wind: 40 }).score), ca({ rain: 0, wind: 40 }).level], [78, 'GO-SHORT']);
+near('T15 drizzle + wind 20 = 87.36', ca({ rain: 0.3, wind: 20 }).score, 87.36);
+check('T15 drizzle + wind 20 GO', ca({ rain: 0.3, wind: 20 }).level, 'GO');
+near('T15 cold + dark + wind 30 = 79.55', ca({ rain: 0, wind: 30, temp: 4, dark: true }).score, 79.55);
+check('T15 cold + dark + wind 30 GO-SHORT', ca({ rain: 0, wind: 30, temp: 4, dark: true }).level, 'GO-SHORT');
+check('T15 wind 50 is an override', [ca({ rain: 0, wind: 50 }).level, ca({ rain: 0, wind: 50 }).override], ['NO-GO', ['wind']]);
+check('T15 rain 3 is an override', [ca({ rain: 3, wind: 5 }).level, ca({ rain: 3, wind: 5 }).override], ['NO-GO', ['rain']]);
+check('T15 gust 65: coastal NO-GO, city GO', [ca({ rain: 0, wind: 12, gust: 65, type: 'coastal' }).level, ca({ rain: 0, wind: 12, gust: 65, type: 'city' }).level], ['NO-GO', 'GO']);
+
 print('\n' + pass + ' passed, ' + fail + ' failed');
