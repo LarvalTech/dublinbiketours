@@ -111,7 +111,7 @@ function renderBanner(out, ctx) {
 function renderTiles(out, ctx, k) {
   const runs = k.runs, riders = runs.reduce((a, r) => a + (r.status.riders || 0), 0), wait = runs.reduce((a, r) => a + (r.status.waitlist || 0), 0);
   const nogo = out.results.filter(r => r.best.level === 'NO-GO'), notrun = out.results.filter(r => r.status && r.status.code === 'NOT-RUN');
-  const topReason = nogo.length ? nogo[0].best.reasons[0] : 'nothing stopped by weather, safety limits or notes' + (notrun.length ? ' (' + notrun.length + ' not run: the guide runs another tour)' : '');
+  const topReason = nogo.length ? nogo[0].best.reasons[0] : 'nothing stopped by weather, safety limits or notes' + (notrun.length ? ' (' + notrun.length + ' not run: ' + (function () { const ng = notrun.filter(r => r.guideOn === false).length, ot = notrun.length - ng; return [ng ? ng + ' with no guide available' : '', ot ? ot + ' because the guide runs another tour' : ''].filter(Boolean).join(', '); })() + ')' : '');
   const sm = sunsetMin(ctx);
   let gust = null;
   runs.forEach(r => r.best.window.hours.forEach(h => { if (!gust || h.gust > gust.v) gust = { v: h.gust, u: r.unit.unit, t: h.local }; }));
@@ -162,7 +162,7 @@ function renderMap(out, ctx, refit) {
     const run = r.status && r.status.code === 'RUN';
     const fill = MAPMODE === 'score' ? (b.window ? scoreColour(b.score) : '#6b7b85') : MAPMODE === 'demand' ? '#e8eef7' : LEVEL_COL[b.level];
     const radius = MAPMODE === 'demand' ? 7 : 13;
-    const label = MAPMODE === 'score' ? esc(nice(u.unit)) + ' · ' + (b.window ? Math.round(b.score) : '-') : MAPMODE === 'demand' ? esc(nice(u.unit)) : esc(nice(u.unit)) + ' · ' + b.level + (run ? ' ▶' : '');
+    const label = MAPMODE === 'score' ? esc(nice(u.unit)) + ' · ' + (b.window ? Math.round(b.score) : '-') : MAPMODE === 'demand' ? esc(nice(u.unit)) : esc(nice(u.unit)) + ' · ' + b.level + (run ? ' ▶' : (r.status && r.status.code === 'NOT-RUN' ? (r.guideOn === false ? ' · no guide' : ' · not run') : ''));
     const pop = '<b>' + esc(nice(u.unit)) + '</b> (' + esc(u.region) + ')<br>' + esc(b.level) + (b.window ? ' · score ' + r1(b.score) + ' · ' + esc(b.window.startLocal) + ' to ' + esc(b.window.endLocal) : '') +
       '<br>' + esc(r.status ? r.status.text : '') + '<br>Bookings ' + u.bookings + ' · bikes ' + u.bikes + (hub ? '<br>Hub station: ' + esc(hub.name) : '');
     L.circleMarker(ll, { radius: radius, color: '#fff', weight: 2, dashArray: (!run && b.level !== 'NO-GO' && b.level !== 'NOT-OFFERED') ? '3 3' : null, fillColor: fill, fillOpacity: .95 })
@@ -176,7 +176,7 @@ function renderMap(out, ctx, refit) {
   $('legend').innerHTML = MAPMODE === 'demand'
     ? '<span><i style="background:#e5484d"></i>demand falling 10%+ vs 2025</span><span><i style="background:#f5a524"></i>falling 3-10%</span><span><i style="background:#7d8fb0"></i>steady</span><span><i style="background:#30a46c"></i>rising 3%+</span><span>Circle size = departures per hour (Dublinbikes, Jan-Jun 2026)' + src('S4') + '</span><span>★ hub station</span>'
     : MAPMODE === 'score' ? '<span><i style="background:' + scoreColour(55) + '"></i>low score</span><span><i style="background:' + scoreColour(85) + '"></i>85</span><span><i style="background:' + scoreColour(100) + '"></i>100</span><span>★ hub station · dashed blue = journey from hub (train-and-ride for coastal tours)</span>'
-    : '<span><i style="background:#30a46c"></i>GO</span><span><i style="background:#f5a524"></i>GO-SHORT</span><span><i style="background:#e5484d"></i>NO-GO</span><span><i style="background:#6b7b85"></i>not offered</span><span>▶ = runs today · dashed outline = weather allows it but the guide runs another tour · ★ hub station</span>';
+    : '<span><i style="background:#30a46c"></i>GO</span><span><i style="background:#f5a524"></i>GO-SHORT</span><span><i style="background:#e5484d"></i>NO-GO</span><span><i style="background:#6b7b85"></i>not offered</span><span>▶ = runs today · colour = weather level · dashed outline and "not run" = weather allows it but the guide runs another tour · "no guide" = no guide available in that region · ★ hub station</span>';
 }
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { MAPMODE = b.dataset.mode; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); if (OUT) renderMap(OUT, CTX, true); });
 
