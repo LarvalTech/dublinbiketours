@@ -96,3 +96,5 @@ details{margin:6px 0}summary{cursor:pointer;color:var(--acc);font-size:14px}
 .toast{position:fixed;right:16px;bottom:16px;background:#22375c;border:1px solid var(--acc);border-radius:8px;padding:10px 14px;font-size:14px;z-index:9999}
 
 code{background:#0e1a2b;padding:1px 5px;border-radius:4px}
+
+.seg button.condbtn{padding:6px 10px}
