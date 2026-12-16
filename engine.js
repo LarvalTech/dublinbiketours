@@ -235,6 +235,23 @@
   }
 
 
+
+  // ---------- one weather condition -> score and action (used by the "what the numbers mean" grid and the tests) ----------
+  // c = { rain mm/h, wind km/h, temp C (default 12), dark (true/false), gust km/h (optional), type 'coastal'|'city' }
+  function scoreFor(c, F) {
+    var t = c.temp === undefined ? 12 : c.temp;
+    return Math.min(100, rainFactor(c.rain, F) * windFactor(c.wind, F) * tempFactor(t, F) * (c.dark ? F.after_dark : 1) * 100);
+  }
+  function cellAction(c, F, P) {
+    var s = scoreFor(c, F), ov = [];
+    if (c.rain > P.rain_nogo_mm_per_h) ov.push('rain');
+    if (c.wind >= P.mean_wind_nogo_kmh) ov.push('wind');
+    var gl = c.type === 'coastal' ? P.gust_nogo_kmh.coastal : P.gust_nogo_kmh.city;
+    if (c.gust !== undefined && c.gust >= gl) ov.push('gust');
+    var level = ov.length ? 'NO-GO' : s >= P.go_at_or_above ? 'GO' : s >= P.go_short_from ? 'GO-SHORT' : 'NO-GO';
+    return { score: s, level: level, override: ov };
+  }
+
   // ---------- hour-by-hour grid (for the heat table and detail chart) ----------
   // For each local hour in [from, to]: the weather score and any safety override that would trigger in that hour.
   function hourGrid(unit, fc, F, P, rehearsal, from, to) {
@@ -404,7 +421,7 @@
   }
 
   var api = { run: run, parseCSV: parseCSV, toUnit: toUnit, parseKV: parseKV, normaliseForecast: normaliseForecast,
-              evaluateSlot: evaluateSlot, hourGrid: hourGrid, isWinterTime: isWinterTime, slotPlan: slotPlan, hourEval: hourEval, dublinParts: dublinParts, hhmm: hhmm, noteFlag: noteFlag };
+              evaluateSlot: evaluateSlot, hourGrid: hourGrid, scoreFor: scoreFor, cellAction: cellAction, isWinterTime: isWinterTime, slotPlan: slotPlan, hourEval: hourEval, dublinParts: dublinParts, hhmm: hhmm, noteFlag: noteFlag };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.TourEngine = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
