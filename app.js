@@ -116,12 +116,14 @@ function renderTiles(out, ctx, k) {
   let gust = null;
   runs.forEach(r => r.best.window.hours.forEach(h => { if (!gust || h.gust > gust.v) gust = { v: h.gust, u: r.unit.unit, t: h.local }; }));
   const wl = ctx.warnings.filter(w => /yellow|orange|red/i.test(w.level));
+  const tourCounties = out.results.map(r => r.unit.county);
+  const wlHere = wl.filter(w => !/yellow/i.test(w.level) || (w.regions || []).some(c => tourCounties.indexOf(c) >= 0));
   const guidesUsed = GUIDES.filter(g => runs.some(r => r.unit.region === g[0])).length;
   const tiles = [
     ['t-go', runs.length + '<span class="of"> / ' + k.offered.length + '</span>', 'tours running', 'of those offered today' + src('S5')],
     ['t-short', riders, 'riders booked', wait ? wait + ' waitlisted (hub holds 12 bikes)' : 'none waitlisted' + src('S3')],
     ['t-no', nogo.length, 'NO-GO', topReason],
-    ['t-w', wl.length ? wl[0].level.toUpperCase() : 'None', 'Met Éireann warnings', ctx.warningsOk ? (wl.length ? esc(wl[0].headline) : ctx.warnings.length + ' active nationwide, none stopping a tour') : 'feed unavailable: check by hand'],
+    ['t-w', wlHere.length ? wlHere[0].level.toUpperCase() : 'None', 'Met Éireann warnings', ctx.warningsOk ? (wlHere.length ? esc(wlHere[0].headline) : (wl.length ? 'None for Dublin or Wicklow. Elsewhere: ' + esc(wl[0].headline) : 'No active warnings')) : 'feed unavailable: check by hand'],
     ['t-n', sm ? minToStr(sm) : 'n/a', 'sunset today', sm ? 'day tours must end by ' + minToStr(sm - ctx.summary.policy_numbers.daylight_buffer_minutes) + src('S1') : ''],
     ['t-g', gust ? gust.v + '<span class="of"> km/h</span>' : 'n/a', 'strongest gust on a running tour', gust ? nice(gust.u) + ' at ' + gust.t + ' (limit ' + ctx.summary.policy_numbers.gust_nogo_kmh.coastal + ' coastal, ' + ctx.summary.policy_numbers.gust_nogo_kmh.city + ' city)' : 'no tours running'],
     ['t-short', guidesUsed + '<span class="of"> / 3</span>', 'guides working', out.spares.length ? out.spares.join(', ') + ' guide reassigned to the night tour' : 'no reassignment']
@@ -486,6 +488,7 @@ async function explain(mode, question, ctx, out, extra, bot) {
 
 /* ---------- main flow ---------- */
 function renderAll() {
+  document.querySelectorAll('.chip.reh').forEach(c => { c.style.display = OUT.usedRehearsal ? 'inline-block' : 'none'; });
   const k = renderBanner(OUT, CTX); renderTiles(OUT, CTX, k); renderMap(OUT, CTX); renderTimeline(OUT, CTX); renderPlan(OUT, CTX); renderDetail(OUT, CTX); renderHeat(OUT, CTX); renderResources(OUT, CTX); renderLog(OUT); renderWorking(OUT, CTX); renderSeason(CTX); renderMethod(CTX);
   $('backup').innerHTML = CTX.usedBackup ? '<div class="err"><b>Backup copy in use.</b> The live Sheet could not be read (' + esc(CTX.sheetError) + '). These answers do not reflect the live Sheet.</div>' : '';
   const units = OUT.results.map(r => r.unit.unit), cur = $('whySel').value;
