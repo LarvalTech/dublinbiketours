@@ -22,7 +22,7 @@ Fictional operator and fictional Sheet values. A person makes the final decision
 4.2 `notes` are read for every row and can only make the advice more cautious.
 
 **5. Limited resource (fictional values)**
-5.1 **3 guides** (South, North, City) and **3 hubs of 12 bikes = 36 bikes**; minimum group **4**; at most **5 tours a day in winter** (South 1, North 1, City 3) and 4 in summer. A regional guide runs one afternoon tour.
+5.1 **3 guides** (South, North, City) and **3 hubs of 12 bikes = 36 bikes**; minimum group **4**; up to **5 tours a day with Twilight** (winter: South 1, North 1, City 3) and 4 without it (summer: City 2). These are the tours currently in the Sheet, not a seasonal limit. A regional guide runs one afternoon tour.
 5.2 A region's **scheduled tour** (its most-booked tour, at 12:00 in winter, 14:00 in summer; Twilight 16:00; City-by-Night 18:00) **runs as planned when it is GO.** Otherwise the guide runs the highest-scoring GO or GO-SHORT destination; scores within **5 points**: most bookings (up to 12) wins, then the shorter journey.
 5.3 A tour needs at least the minimum group. Bookings above the hub's bikes are waitlisted.
 5.4 If a regional guide has no tour and City-by-Night bookings exceed 12, that guide and bikes are reassigned (up to 24 bikes).
