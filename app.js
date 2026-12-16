@@ -99,10 +99,11 @@ function renderBanner(out, ctx) {
   const icon = runs.length ? (anyGo ? '🚲' : '⚠️') : '🌧';
   const verdict = runs.length ? runs.length + ' tour' + (runs.length > 1 ? 's' : '') + ' running today' : 'No tours running today';
   b.className = runs.length ? (anyGo ? 'b-GO' : 'b-SHORT') : 'b-NO';
+  const ds = dayState(), dayNote = ds.indexOf('all tours') === 0 ? 'Today\'s tours have all started. This plan is for reference only: Tour Watch plans the day ahead of the 10:00 decision.' : ds === 'some tours have started' ? 'Some of today\'s tours have already started; their lines are for reference only.' : '';
   const rc = ctx.nowHour < 16 ? 'Re-check at 16:00' : 'Re-check time: confirm City-by-Night now';
   b.innerHTML = '<div class="bigicon">' + icon + '</div><div><div class="verdict">' + esc(verdict) + '</div><div class="action">' + lines + '</div><div class="small" style="margin-top:4px">' +
     (out.winter ? 'Winter-time schedule: long tours at 12:00, short tours at 14:00, Phoenix Park Twilight at 16:00.' : 'Summer-time schedule: long tours at 14:00 and 16:00.') +
-    (out.usedRehearsal ? ' <span class="chip">REHEARSAL VALUES IN USE</span>' : '') + '</div></div>' +
+    (out.usedRehearsal ? ' <span class="chip">REHEARSAL VALUES IN USE</span>' : '') + (dayNote ? '<br><b>' + dayNote + '</b>' : '') + '</div></div>' +
     '<div class="deadline">' + esc(new Date().toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long' })) + '<b>Decide by 10:00</b>' + rc + '</div>';
   return { runs, offered };
 }
@@ -458,14 +459,23 @@ function renderMethod(ctx) {
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^- (.*)$/gm, '• $1').replace(/\n/g, '<br>');
 function addMsg(role, html, meta) { const d = document.createElement('div'); d.className = 'msg ' + role; d.innerHTML = html + (meta ? '<div class="meta">' + esc(meta) + '</div>' : ''); $('msgs').appendChild(d); $('msgs').scrollTop = 1e9; return d; }
 function compact(out) {
-  return out.results.map(r => ({ unit: r.unit.unit, region: r.unit.region, type: r.unit.type, county: r.unit.county, bookings: r.unit.bookings, bikes: r.unit.bikes, min_group: r.unit.min_group, level: r.best.level, score: r.best.window ? r1(r.best.score) : null, slot: r.best.slot, mode: r.best.mode,
+  return out.results.map(r => ({ unit: r.unit.unit, region: r.unit.region, type: r.unit.type, county: r.unit.county, bookings: r.unit.bookings, bikes: r.unit.bikes, min_group: r.unit.min_group, level: r.best.level, score: r.best.window ? r1(r.best.score) : null, slot: r.best.slot, mode: r.best.mode, start_has_passed: startPassed(r),
     window: r.best.window ? { start: r.best.window.startLocal, end: r.best.window.endLocal, hours: r.best.window.hours.map(h => ({ time: h.local, rain_mm: h.rain, wind_kmh: h.wind, gust_kmh: h.gust, temp_c: h.temp, visibility_m: h.vis, dark: h.dark, hour_score: r1(h.score) })) } : null,
     other_slots: r.slots.map(s => ({ slot: s.slot, mode: s.mode, level: s.level, score: r1(s.score), reasons: s.reasons })), reasons: r.best.reasons, status: r.status, notes: r.unit.notes, rehearse_weather: r.unit.rehearse_weather, rehearse_resource: r.unit.rehearse_resource, rehearsal_applied: !!(r.rehearsedWeather || r.unit.rehearsedResource) }));
+}
+function hmMin(s) { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+function startPassed(r) { const m = r.best && r.best.window ? hmMin(r.best.window.startLocal) : null; return m !== null && CTX.nowMin >= m; }
+function dayState() {
+  const st = OUT.results.filter(r => r.best.window).map(r => hmMin(r.best.window.startLocal)).filter(m => m !== null);
+  if (!st.length) return 'no tours offered';
+  if (CTX.nowMin >= Math.max.apply(null, st)) return 'all tours have started: today\'s plan is for reference only';
+  if (CTX.nowMin >= Math.min.apply(null, st)) return 'some tours have started';
+  return CTX.nowMin >= 600 ? 'after the 10:00 decision time, before the first tour' : 'before the 10:00 decision time';
 }
 async function explain(mode, question, ctx, out, extra, bot) {
   if (C.WORKER_URL.indexOf('PASTE') === 0) { bot.innerHTML = 'The AI explainer is not connected yet (no Worker address set in config.js). The tables and charts on this page are calculated by code and are still valid.'; return; }
   const summary = Object.assign({}, ctx.summary); delete summary.stations; delete summary.monthly_series; delete summary.season_calendar;
-  const context = { today: ctx.today, local_time: ctx.nowLabel, schedule: out.winter ? 'winter time' : 'summer time', results: compact(out), guides: out.guides, spare_guides_reassigned: out.spares, rehearsal_used: out.usedRehearsal, sources_read: ctx.sources.map(s => s.id + ': ' + s.name), live_warnings: ctx.warnings.map(w => ({ level: w.level, type: w.type, headline: w.headline, description: w.description, onset: w.onset, expiry: w.expiry })), policy: ctx.policyText, summary: summary };
+  const context = { today: ctx.today, local_time: ctx.nowLabel, day_state: dayState(), schedule: out.winter ? 'winter time' : 'summer time', results: compact(out), guides: out.guides, spare_guides_reassigned: out.spares, rehearsal_used: out.usedRehearsal, sources_read: ctx.sources.map(s => s.id + ': ' + s.name), live_warnings: ctx.warnings.map(w => ({ level: w.level, type: w.type, headline: w.headline, description: w.description, onset: w.onset, expiry: w.expiry })), policy: ctx.policyText, summary: summary };
   if (extra) Object.assign(context, extra);
   try {
     const res = await fetch(C.WORKER_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: mode, question: question, context: context }) });
