@@ -340,20 +340,41 @@
     });
 
     var guides = {};
+    // The scheduled slot of a tour: the season's first long slot (winter 12:00, summer 14:00), Twilight 16:00, City-by-Night 18:00.
+    var schedSlot = function (u) {
+      var S = P.season_schedule;
+      if (u.type === 'night') return u.slots[0];
+      if (u.type === 'twilight') return S.winter.twilight_slots[0];
+      return winter ? S.winter.long_slots[0] : S.summer.long_slots[0];
+    };
     var assign = function (region, kind, list) {
       var cands = list.filter(function (r) { return viable(r); }).map(function (r) { return { unit: r.unit, ev: r.best, r: r }; });
-      var pick = pickBest(cands, P);
+      // Rule 5.2: a scheduled tour that is already GO runs as planned (no retiming or rerouting of a tour that is fine).
+      var sticky = false, pick = null;
+      var ordered = list.slice().sort(function (a, b) { return capacityOf(b.unit) - capacityOf(a.unit) || a.unit.travel_mins - b.unit.travel_mins || a.unit.unit.localeCompare(b.unit.unit); });
+      var sc = ordered[0];
+      if (sc && viable(sc)) {
+        var sev = sc.slots.filter(function (s) { return s.slot === schedSlot(sc.unit); })[0];
+        if (sev && sev.level === 'GO') {
+          sc.best = { slot: sev.slot, mode: sev.mode, level: sev.level, score: sev.score, reasons: sev.reasons, window: sev.window, full: sev.full };
+          var cc = { unit: sc.unit, ev: sc.best, r: sc };
+          pick = { chosen: cc, top: sev.score, near: [cc] }; sticky = true;
+          cands = cands.map(function (o) { return o.unit.unit === sc.unit.unit ? cc : o; });
+        }
+      }
+      if (!pick) pick = pickBest(cands, P);
       if (!pick) { guides[region + ':' + kind] = null; return null; }
       var c = pick.chosen;
       var cap = capacityOf(c.unit);
       status[c.unit.unit] = {
         code: 'RUN', riders: cap, waitlist: Math.max(0, c.unit.bookings - c.unit.bikes),
         text: 'RUNS at ' + c.r.best.window.startLocal + ' (' + c.r.best.level + ')',
-        why: pick.near.length > 1 ? 'Scores within ' + P.tie_margin_points + ' points of each other (' + pick.near.map(function (n) { return n.unit.unit + ' ' + n.ev.score.toFixed(1); }).join(', ') + '): most bookings (capped at the bikes available), then shorter travel, decided it.' : 'Highest score in the ' + region + ' region.'
+        why: sticky ? 'The scheduled tour is GO, so it runs as planned (' + c.r.best.score.toFixed(1) + ').' : pick.near.length > 1 ? 'Scores within ' + P.tie_margin_points + ' points of each other (' + pick.near.map(function (n) { return n.unit.unit + ' ' + n.ev.score.toFixed(1); }).join(', ') + '): most bookings (capped at the bikes available), then shorter travel, decided it.' : 'Highest score in the ' + region + ' region.'
       };
       cands.forEach(function (o) {
         if (o.unit.unit !== c.unit.unit) {
           var gap = pick.top - o.ev.score;
+          if (sticky) { status[o.unit.unit] = { code: 'NOT-RUN', text: 'Weather allows it, but the ' + region + ' guide runs ' + c.unit.unit + ' as scheduled (it is GO)' }; return; }
           status[o.unit.unit] = { code: 'NOT-RUN', text: 'Weather allows it, but the ' + region + ' guide runs ' + c.unit.unit + ' instead (' + (gap > P.tie_margin_points ? 'score ' + o.ev.score.toFixed(1) + ' vs ' + c.r.best.score.toFixed(1) : 'scores within ' + P.tie_margin_points + ' points; ' + (capacityOf(c.unit) !== capacityOf(o.unit) ? c.unit.unit + ' has ' + capacityOf(c.unit) + ' riders vs ' + capacityOf(o.unit) : 'equal riders, so the shorter journey (' + c.unit.travel_mins + ' vs ' + o.unit.travel_mins + ' min) decides')) + ')' };
         }
       });
