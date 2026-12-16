@@ -205,7 +205,8 @@ function renderPlan(out, ctx) {
   let h = '<tr><th>Tour</th><th>Slot</th><th>Level</th><th>Score</th><th>Riders</th><th>What happens and why</th></tr>';
   sorted(out).forEach(r => {
     const u = r.unit, b = r.best, st = r.status || {};
-    const win = b.window ? esc(b.window.startLocal) + ' to ' + esc(b.window.endLocal) + (b.mode && b.mode !== 'night' ? ' <span class="mute">(' + esc(b.mode) + ')</span>' : '') : 'n/a';
+    const MODE_TXT = { long: 'full-length tour', short: '1.5-hour version', twilight: 'twilight tour' };
+    const win = b.window ? (st.code === 'NOT-RUN' ? '<span class="mute">best slot:</span> ' : '') + esc(b.window.startLocal) + ' to ' + esc(b.window.endLocal) + (b.mode && b.mode !== 'night' ? ' <span class="mute">(' + esc(MODE_TXT[b.mode] || b.mode) + ')</span>' : '') : 'n/a';
     const tags = (r.rehearsedWeather || u.rehearsedResource ? '<span class="chip">REHEARSAL</span>' : '') + (u.type === 'night' && ctx.nowHour < 16 ? '<span class="chipw">provisional</span>' : '');
     const riders = st.code === 'RUN' ? st.riders + (st.waitlist ? ' <span class="mute">(+' + st.waitlist + ' waitlisted)</span>' : '') : '-';
     let why = esc(st.text || '');
